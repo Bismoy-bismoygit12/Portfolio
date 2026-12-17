@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Michroma", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+html[data-theme="night"] {
+  --bg: #14100C;
+  --surface: #1F1812;
+  --surface-elevated: #282018;
+  --text: #EFE6D8;
+  --text-muted: rgba(239, 230, 216, 0.68);
+  --text-subtle: rgba(239, 230, 216, 0.44);
+  --accent: #E0983F;
+  --accent-soft: rgba(224, 152, 63, 0.14);
+  --accent-contrast: #14100C;
+  --border: rgba(239, 230, 216, 0.14);
+  --border-strong: rgba(224, 152, 63, 0.48);
+  --grid-line: rgba(239, 230, 216, 0.045);
+  --atmosphere-radial: radial-gradient(circle at 52% 42%, rgba(224, 152, 63, 0.14) 0%, rgba(224, 152, 63, 0.04) 38%, rgba(20, 16, 12, 0) 74%);
+  --grain-opacity: 0.055;
+  --particle-color: 224, 152, 63;
+  color-scheme: dark;
+}
+
+html[data-theme="dune"] {
+  --bg: #F3EBDD;
+  --surface: #FBF6EC;
+  --surface-elevated: #EDE1CE;
+  --text: #2A1D12;
+  --text-muted: rgba(42, 29, 18, 0.72);
+  --text-subtle: rgba(42, 29, 18, 0.48);
+  --accent: #B5651D;
+  --accent-soft: rgba(181, 101, 29, 0.11);
+  --accent-contrast: #FBF6EC;
+  --border: rgba(42, 29, 18, 0.16);
+  --border-strong: rgba(181, 101, 29, 0.52);
+  --grid-line: rgba(42, 29, 18, 0.05);
+  --atmosphere-radial: radial-gradient(circle at 50% 38%, rgba(181, 101, 29, 0.10) 0%, rgba(243, 235, 221, 0) 70%);
+  --grain-opacity: 0.075;
+  --particle-color: 181, 101, 29;
+  color-scheme: light;
+}
+
+html[data-theme="basalt"] {
+  --bg: #3B3D3F;
+  --surface: #47494B;
+  --surface-elevated: #535659;
+  --text: #ECEBE7;
+  --text-muted: rgba(236, 235, 231, 0.72);
+  --text-subtle: rgba(236, 235, 231, 0.48);
+  --accent: #E7C58F;
+  --accent-soft: rgba(231, 197, 143, 0.14);
+  --accent-contrast: #242628;
+  --border: rgba(236, 235, 231, 0.18);
+  --border-strong: rgba(231, 197, 143, 0.5);
+  --grid-line: rgba(236, 235, 231, 0.05);
+  --atmosphere-radial: radial-gradient(circle at 55% 40%, rgba(231, 197, 143, 0.10) 0%, rgba(71, 73, 75, 0.25) 44%, rgba(59, 61, 63, 0) 75%);
+  --grain-opacity: 0.05;
+  --particle-color: 231, 197, 143;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    transition: background-color 420ms cubic-bezier(0.16, 1, 0.3, 1), color 320ms ease;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+}
+
+/* Chamfered desert sci-fi panel geometry */
+.chamfer-sm {
+  clip-path: polygon(
+    8px 0%,
+    100% 0%,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0% 100%,
+    0% 8px
+  );
+}
+
+.chamfer-md {
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+
+.chamfer-lg {
+  clip-path: polygon(
+    22px 0%,
+    100% 0%,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0% 100%,
+    0% 22px
+  );
+}
+
+/* Subtle procedural SVG grain overlay */
+.hud-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+}
+
+/* Subtle structural grid background */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Theme-aware color transition helper */
+.theme-transition {
+  transition:
+    background-color 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms ease,
+    color 280ms ease,
+    fill 280ms ease,
+    stroke 280ms ease;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+/* Hide cursor on desktop when custom reticle cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body.hud-cursor-active,
+  body.hud-cursor-active a,
+  body.hud-cursor-active button,
+  body.hud-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

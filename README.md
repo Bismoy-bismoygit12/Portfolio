@@ -1,11 +1,141 @@
-<div align="center">
+# Bismoy Bala — Desert Sci-Fi HUD Developer Portfolio & Git-Backed CMS
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A futuristic desert sci-fi HUD developer portfolio and database-free GitHub-backed CMS built with React, TypeScript, Vite, Tailwind CSS, GSAP, ScrollTrigger, Framer Motion, Lenis, and Vercel Serverless Functions.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Features
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- **Three Complete Visual Themes**: `Night` (`#14100C` / `#E0983F`), `Dune` (`#F3EBDD` / `#B5651D`), and `Basalt` (`#3B3D3F` / `#E7C58F`), persisted across visits.
+- **Desert Sci-Fi HUD Interface**: Numbered left navigation rail, bottom section strip, circular targeting reticle around the portrait, chamfered geometric plates, subtle canvas dust particles, and desktop targeting cursor.
+- **Portfolio Sections**: Hero, About Dossier & Animated Counters, Technical Loadout (6 categories / 26 skills), Cinematic Project Preview (6 projects + detail drawer), Experience Route Waypoints, Education Plates, Conditional Achievements & Certifications, and Contact Transmission Console.
+- **Database-Free `/admin` CMS**: Protected by `scrypt` password hashing, HMAC-signed HTTP-only session cookies, login rate limiting, CSRF/Origin checks, draft/preview/publish Git branch workflow, and GitHub repository image uploads (`public/uploads/...`).
 
-</div>
+---
+
+## Environment Variables
+
+| Variable | Required | Purpose |
+| :--- | :--- | :--- |
+| `ADMIN_PASSWORD_HASH` | Yes (Production) | `scrypt` password hash (`scrypt$<salt>$<hash>`) for `/admin` login |
+| `GITHUB_TOKEN` | Yes (Vercel) | Fine-grained GitHub PAT with `Contents: Read & Write` on this repo |
+| `GITHUB_OWNER` | Yes (Vercel) | GitHub username or org owning the repository |
+| `GITHUB_REPO` | Yes (Vercel) | Repository name |
+| `GITHUB_MAIN_BRANCH` | Optional | Production branch name (default: `main`) |
+| `GITHUB_DRAFT_BRANCH` | Optional | Draft CMS branch name (default: `draft`) |
+| `RESEND_API_KEY` | Yes (Contact Form) | Resend API key for dispatching contact form emails |
+| `RESEND_FROM_EMAIL` | Optional | Sender address verified in Resend |
+| `CONTACT_TO_EMAIL` | Optional | Recipient inbox (default: `bismoybalaxyz@gmail.com`) |
+
+> Never commit `.env` or real credentials to Git.
+
+---
+
+## Local Setup (Windows 11 PowerShell)
+
+### 1. Install Dependencies
+
+```powershell
+git clone https://github.com/Bismoy-bismoygit12/<your-repo-name>.git
+cd <your-repo-name>
+npm install
+```
+
+### 2. Generate the Admin Password Hash
+
+Run the included Node helper script and enter your desired admin password (minimum 8 characters):
+
+```powershell
+node scripts/hash-password.mjs
+```
+
+Copy the printed `ADMIN_PASSWORD_HASH="scrypt$..."` value.
+
+### 3. Configure `.env`
+
+Create a `.env` file from `.env.example` in PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Fill in `ADMIN_PASSWORD_HASH`, and optionally your `GITHUB_*` and `RESEND_*` keys.
+
+### 4. Run Locally
+
+```powershell
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+---
+
+## GitHub & Draft Branch Setup
+
+### 5. Create a Fine-Grained GitHub Token
+
+1. Go to GitHub **Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens**.
+2. Select **Only select repositories** and choose your portfolio repository.
+3. Under **Repository permissions**, grant **Contents: Read and write** and **Metadata: Read-only**.
+4. Copy the token into `GITHUB_TOKEN`.
+
+### 6. Initialize the `draft` Branch
+
+You can let `/admin` create `draft` automatically on first save, or initialize it manually in PowerShell:
+
+```powershell
+git checkout -b draft
+git push -u origin draft
+git checkout main
+```
+
+---
+
+## Resend Email Configuration
+
+### 7. Configure Contact Form Delivery
+
+1. Create an account at [resend.com](https://resend.com) and generate an API key.
+2. Add `RESEND_API_KEY` to `.env` (local) and Vercel Environment Variables (production).
+3. Verify your sending domain in Resend and set `RESEND_FROM_EMAIL` (for example `Portfolio <contact@yourdomain.com>`).
+4. Set `CONTACT_TO_EMAIL=bismoybalaxyz@gmail.com`.
+
+---
+
+## Vercel Deployment
+
+### 8. Deploy to Vercel
+
+1. Push your repository to GitHub (`main` branch).
+2. Import the repository in [vercel.com](https://vercel.com).
+3. Add all environment variables (`ADMIN_PASSWORD_HASH`, `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_MAIN_BRANCH`, `GITHUB_DRAFT_BRANCH`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`) in **Project Settings -> Environment Variables**.
+4. Deploy. `vercel.json` routes `/api/*` to Vercel Serverless Functions and `/admin` + `/` to the React SPA.
+
+---
+
+## Using the CMS
+
+### 9. Access `/admin`
+
+Navigate to `/admin` (for example `https://your-domain.vercel.app/admin` or `http://localhost:3000/admin`) and sign in with your administrator password.
+
+### 10. Draft, Preview, and Publish
+
+1. Edit any section (Hero, About, Skills, Projects, Experience, Education, Achievements/Certifications, Contact/Social) or upload images.
+2. Click **Save Draft** to commit changes to the `draft` branch.
+3. Click **Preview** to inspect the draft inside the real public portfolio UI (`/?preview=draft`).
+4. Click **Publish** and confirm to merge `draft` into `main`, triggering a fresh Vercel production deployment.
+
+### 11. Recover Previous Content via Git History
+
+Because all content and uploads are stored as Git commits, you can revert any change in PowerShell:
+
+```powershell
+git checkout main
+git log -n 10 -- src/content/portfolio.json
+git checkout <commit-hash> -- src/content/portfolio.json
+git commit -m "revert: restore previous portfolio content"
+git push origin main
+```

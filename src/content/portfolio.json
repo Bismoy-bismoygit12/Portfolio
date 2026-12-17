@@ -1,0 +1,400 @@
+{
+  "profile": {
+    "name": "Bismoy Bala",
+    "monogram": "BB",
+    "title": "Full-Stack Developer & Problem Solver",
+    "currentRole": "Junior Software Engineer, Mystrix IT",
+    "tagline": "Clean, efficient code that turns ideas into reliable software.",
+    "portraitUrl": "/uploads/profile/bismoy-portrait.jpg",
+    "location": "Dakshinkhan, Dhaka-1230, Bangladesh",
+    "portfolioYear": "2026"
+  },
+  "hero": {
+    "kicker": "PORTFOLIO / 001",
+    "statusLabel": "SYSTEM ONLINE",
+    "headlineFirst": "BISMOY",
+    "headlineLast": "BALA",
+    "roles": [
+      "FULL-STACK DEVELOPER",
+      "PROBLEM SOLVER"
+    ],
+    "summary": "Junior Software Engineer at Mystrix IT designing web, desktop, and mobile solutions—including ERP, CRM, and POS platforms—with algorithmic clarity."
+  },
+  "about": {
+    "heading": "About Me",
+    "paragraphs": [
+      "A passionate Computer Science and Engineering (CSE) student and Junior Software Engineer with over two years of competitive programming and problem solving. That practice built strong analytical and algorithmic thinking, which I now bring to full-stack web and mobile development.",
+      "At Mystrix IT, I design, develop and maintain web, desktop and mobile applications, including ERP, CRM and POS solutions. I have led project teams from planning to delivery, and I am committed to writing clean, efficient and maintainable code while I keep growing my technical and professional skills."
+    ],
+    "coreExpertise": [
+      {
+        "id": "exp-web",
+        "title": "Web Development",
+        "description": "Full-stack, responsive web apps with React, Next.js, Node.js and Express.",
+        "iconKey": "web"
+      },
+      {
+        "id": "exp-mobile",
+        "title": "Mobile Apps",
+        "description": "Cross-platform apps for web and mobile, built with React Native.",
+        "iconKey": "mobile"
+      },
+      {
+        "id": "exp-enterprise",
+        "title": "Enterprise & APIs",
+        "description": "ERP, CRM and POS platforms, secure RESTful APIs and third-party integrations.",
+        "iconKey": "enterprise"
+      },
+      {
+        "id": "exp-problem",
+        "title": "Problem Solving",
+        "description": "Data structures, algorithms and competitive programming for efficient code.",
+        "iconKey": "algorithm"
+      }
+    ],
+    "languages": [
+      {
+        "id": "lang-en",
+        "name": "English",
+        "proficiency": "Fluent"
+      },
+      {
+        "id": "lang-bn",
+        "name": "Bengali",
+        "proficiency": "Native"
+      }
+    ],
+    "reference": {
+      "name": "Sakibur Rahman Saikat",
+      "role": "Founder & CEO, Mystrix IT",
+      "email": "mystrixit@gmail.com"
+    }
+  },
+  "statistics": [
+    {
+      "id": "stat-exp",
+      "value": 2,
+      "suffix": "+",
+      "label": "Years of Problem Solving"
+    },
+    {
+      "id": "stat-projects",
+      "value": 6,
+      "suffix": "",
+      "label": "Projects Built"
+    },
+    {
+      "id": "stat-roles",
+      "value": 4,
+      "suffix": "",
+      "label": "Roles & Positions"
+    }
+  ],
+  "skills": [
+    {
+      "id": "cat-langs",
+      "name": "Programming Languages",
+      "code": "01",
+      "skills": [
+        "C",
+        "C++",
+        "Python",
+        "Java (Basic)",
+        "JavaScript",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "cat-frontend",
+      "name": "Frontend",
+      "code": "02",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "React Native"
+      ]
+    },
+    {
+      "id": "cat-backend",
+      "name": "Backend & APIs",
+      "code": "03",
+      "skills": [
+        "Node.js",
+        "Express.js",
+        "RESTful APIs",
+        "Supabase"
+      ]
+    },
+    {
+      "id": "cat-db",
+      "name": "Databases",
+      "code": "04",
+      "skills": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "cat-ps",
+      "name": "Problem Solving",
+      "code": "05",
+      "skills": [
+        "Data Structures & Algorithms",
+        "Competitive Programming"
+      ]
+    },
+    {
+      "id": "cat-tools",
+      "name": "Tools & Operating Systems",
+      "code": "06",
+      "skills": [
+        "Visual Studio Code",
+        "Code::Blocks",
+        "WAMP Server",
+        "Windows",
+        "Basic Linux"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-pathway",
+      "title": "Pathway",
+      "subtitle": "Mental Wellness Platform",
+      "role": "Team Lead",
+      "description": "A recovery support platform that gives users wellness resources and access to psychiatric consultations.",
+      "features": [
+        "Wellness and recovery resources",
+        "Psychiatric consultation support",
+        "Type-safe front end with TypeScript"
+      ],
+      "techStack": [
+        "React.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "WAMP Server"
+      ],
+      "contribution": "Led the team from planning to delivery and architected the type-safe React + TypeScript frontend integrated with a Node.js, Express.js, and MySQL backend.",
+      "imageUrl": "",
+      "schematicKey": "pathway",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj-ghurigo",
+      "title": "GhuriGo",
+      "subtitle": "Travel Website · Dynamic CMS",
+      "role": "Team Lead",
+      "description": "A dynamic travel website for exploring destinations and planning trips, built as one monolithic Next.js application with its own CMS.",
+      "features": [
+        "Destination exploration and trip planning",
+        "Dynamic CMS to manage site content",
+        "Front end and back end in one app"
+      ],
+      "techStack": [
+        "Next.js",
+        "React.js",
+        "Node.js",
+        "MySQL",
+        "WAMP Server",
+        "Monolithic",
+        "Dynamic CMS"
+      ],
+      "contribution": "Directed project execution as Team Lead and built the unified monolithic Next.js architecture combining destination discovery with an integrated dynamic CMS.",
+      "imageUrl": "",
+      "schematicKey": "ghurigo",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj-bashabari",
+      "title": "BashaBari",
+      "subtitle": "Rental Property Platform · Web App + Mobile App",
+      "role": "Team Member",
+      "description": "A rental platform that connects property owners and tenants, available both as a web app and as a mobile app.",
+      "features": [
+        "Property listings posted by owners",
+        "Search and booking for tenants",
+        "Web and mobile apps from React Native"
+      ],
+      "techStack": [
+        "React Native",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "contribution": "Collaborated on cross-platform React Native interfaces for both web and mobile alongside Node.js and PostgreSQL listing workflows.",
+      "imageUrl": "",
+      "schematicKey": "bashabari",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj-nub-hostel",
+      "title": "NUB Hostel Portal",
+      "subtitle": "University Hostel Web Portal",
+      "role": "Team Member",
+      "description": "A web portal for the Northern University Bangladesh (NUB) hostel, built with Next.js and a Supabase backend.",
+      "features": [
+        "Built for NUB hostel residents and admins",
+        "Next.js app on a Supabase backend",
+        "Managed PostgreSQL database"
+      ],
+      "techStack": [
+        "Next.js",
+        "Supabase",
+        "PostgreSQL (Supabase)"
+      ],
+      "contribution": "Contributed to the Next.js portal interface and Supabase-backed PostgreSQL data workflows for NUB hostel residents and administrators.",
+      "imageUrl": "",
+      "schematicKey": "nub-hostel",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj-careerlink",
+      "title": "CareerLink",
+      "subtitle": "Job Portal",
+      "role": "Team Member",
+      "description": "A job portal that connects employers and job seekers, with authentication, job listings and application management.",
+      "features": [
+        "Secure user authentication",
+        "Job listings posted by employers",
+        "Application management"
+      ],
+      "techStack": [
+        "React.js",
+        "Node.js",
+        "MongoDB"
+      ],
+      "contribution": "Developed React.js user flows and backend Node.js / MongoDB integration for authentication, employer job postings, and application tracking.",
+      "imageUrl": "",
+      "schematicKey": "careerlink",
+      "githubUrl": "",
+      "liveUrl": ""
+    },
+    {
+      "id": "proj-banking",
+      "title": "Banking Management System",
+      "subtitle": "Console Application",
+      "role": "Team Member",
+      "description": "A banking system written in C that handles account creation and transactions, with records saved through file handling.",
+      "features": [
+        "Account creation",
+        "Deposits, withdrawals and transactions",
+        "Records saved with file handling"
+      ],
+      "techStack": [
+        "C",
+        "File Handling",
+        "Console"
+      ],
+      "contribution": "Implemented core C modules for account creation, deposit/withdrawal processing, and persistent local file-handling storage.",
+      "imageUrl": "",
+      "schematicKey": "banking",
+      "githubUrl": "",
+      "liveUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-mystrix",
+      "role": "Junior Software Engineer",
+      "organization": "Mystrix IT, Dhaka",
+      "period": "2025 – Present",
+      "type": "Full-Time Role",
+      "highlights": [
+        "Design, develop and maintain web, desktop and mobile applications.",
+        "Build and enhance enterprise solutions, including ERP, CRM, POS and business management platforms.",
+        "Develop secure RESTful APIs and integrate third-party services to extend application functionality."
+      ]
+    },
+    {
+      "id": "exp-skytouch",
+      "role": "Junior Software Developer",
+      "organization": "Sky Touch",
+      "period": "Until 2025",
+      "type": "Professional Experience",
+      "highlights": [
+        "Assisted in software development and maintenance.",
+        "Performed debugging and software testing.",
+        "Contributed to improving application functionality."
+      ]
+    },
+    {
+      "id": "exp-abdullah",
+      "role": "Junior Software Developer Intern",
+      "organization": "Abdullah Enterprise",
+      "period": "6 months · until Jun 2025",
+      "type": "Internship",
+      "highlights": [
+        "Assisted in developing and maintaining enterprise software solutions.",
+        "Supported debugging, testing and software maintenance.",
+        "Gained practical experience in business software development and process automation."
+      ]
+    },
+    {
+      "id": "exp-nubcc",
+      "role": "Technical Executive",
+      "organization": "NUB Computer Club",
+      "period": "2024 – Present",
+      "type": "Leadership",
+      "highlights": [
+        "Organized programming contests, workshops and technical events.",
+        "Coordinated coding competitions and club activities.",
+        "Led technical discussions and collaborative problem solving.",
+        "Promoted programming and technology learning."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-bsc",
+      "degree": "B.Sc. in Computer Science & Engineering (CSE)",
+      "institution": "Northern University Bangladesh, Dhaka",
+      "period": "Ongoing · Expected graduation 2027",
+      "highlightValue": "2027",
+      "highlightLabel": "EXPECTED GRADUATION"
+    },
+    {
+      "id": "edu-hsc",
+      "degree": "Higher Secondary Certificate (HSC) – Science",
+      "institution": "Bhola Govt. College, Bhola",
+      "period": "Passing year 2021",
+      "highlightValue": "5.00",
+      "highlightLabel": "GPA OUT OF 5.00"
+    },
+    {
+      "id": "edu-ssc",
+      "degree": "Secondary School Certificate (SSC) – Science",
+      "institution": "Bhola Abdur Rob School and College, Bhola",
+      "period": "Passing year 2019",
+      "highlightValue": "5.00",
+      "highlightLabel": "GPA OUT OF 5.00"
+    }
+  ],
+  "achievements": [],
+  "certifications": [],
+  "contact": {
+    "phone": "+880 1749-037898",
+    "email": "bismoybalaxyz@gmail.com",
+    "location": "Dakshinkhan, Dhaka-1230, Bangladesh"
+  },
+  "socialLinks": {
+    "github": "https://github.com/Bismoy-bismoygit12",
+    "linkedin": "https://www.linkedin.com/in/bis-moy-b99734317/",
+    "youtube": "",
+    "instagram": ""
+  },
+  "meta": {
+    "updatedAt": "2026-12-17T00:00:00.000Z",
+    "publishedAt": "2026-12-17T00:00:00.000Z",
+    "version": 1
+  }
+}
