@@ -1,5 +1,6 @@
-import type { ApiRequest, ApiResponse } from './_lib/http.ts';
-import { getClientIp, readJsonBody, sendJson, verifyCsrfProtection } from './_lib/http.ts';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
+import nodemailer from 'nodemailer';
+import { getClientIp, readJsonBody, sendJson, verifyCsrfProtection } from './_lib/http.js';
 
 const contactRateWindow = new Map<string, { count: number; resetAt: number }>();
 
@@ -47,6 +48,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
 
+    if (/[\r\n]/.test(name) || /[\r\n]/.test(subject) || /[\r\n]/.test(email)) {
+      return sendJson(res, 400, { ok: false, error: 'Name, email and subject must be a single line.' });
+    }
+
     if (name.length < 2 || name.length > 100) {
       return sendJson(res, 400, { ok: false, error: 'Please enter a valid name (2–100 characters).' });
     }
@@ -64,18 +69,59 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return sendJson(res, 400, { ok: false, error: 'Message must be between 10 and 4000 characters.' });
     }
 
+    // Gmail delivery: the site signs in to the owner's Gmail with an app password
+    // (Google Account > Security > 2-Step Verification > App passwords).
+    const gmailUser = process.env.GMAIL_USER?.trim();
+    // Google shows the 16 characters in groups of four; the spaces are not part of it
+    const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
     const resendKey = process.env.RESEND_API_KEY?.trim();
-    const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || 'bismoybalaxyz@gmail.com';
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL?.trim() || 'Portfolio Transmission <onboarding@resend.dev>';
+    const toEmail =
+      process.env.CONTACT_TO_EMAIL?.trim() || gmailUser || 'bismoybalaxyz@gmail.com';
+    const mailSubject = `[Portfolio] ${subject}`;
+    const mailText = `Sender: ${name} <${email}>\nSubject: ${subject}\n\n${message}`;
+
+    if (gmailUser && gmailAppPassword) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: 'smtp.gmail.com',
+          port: 465,
+          secure: true,
+          auth: { user: gmailUser, pass: gmailAppPassword },
+          connectionTimeout: 10_000,
+          greetingTimeout: 10_000,
+          socketTimeout: 15_000,
+        });
+        await transporter.sendMail({
+          // Gmail only sends as the signed-in account; the visitor goes in Reply-To
+          from: { name: `${name} via Portfolio`, address: gmailUser },
+          to: toEmail,
+          replyTo: { name, address: email },
+          subject: mailSubject,
+          text: mailText,
+        });
+        return sendJson(res, 200, { ok: true });
+      } catch (mailError) {
+        const code = (mailError as { code?: string }).code;
+        console.error('Gmail SMTP error:', code, (mailError as Error).message);
+        return sendJson(res, 502, {
+          ok: false,
+          error:
+            code === 'EAUTH'
+              ? 'Email delivery is misconfigured (Gmail sign-in was rejected). Please email directly.'
+              : 'Email delivery failed. Please try again or email directly.',
+        });
+      }
+    }
 
     if (!resendKey) {
       return sendJson(res, 503, {
         ok: false,
-        error: `Email delivery is not configured yet (RESEND_API_KEY missing). Please email ${toEmail} directly.`,
+        error: `Email delivery is not configured yet. Please email ${toEmail} directly.`,
       });
     }
 
+    const fromEmail =
+      process.env.RESEND_FROM_EMAIL?.trim() || 'Portfolio Transmission <onboarding@resend.dev>';
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -86,8 +132,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         from: fromEmail,
         to: [toEmail],
         reply_to: email,
-        subject: `[Portfolio] ${subject}`,
-        text: `Sender: ${name} <${email}>\nSubject: ${subject}\n\n${message}`,
+        subject: mailSubject,
+        text: mailText,
       }),
     });
 

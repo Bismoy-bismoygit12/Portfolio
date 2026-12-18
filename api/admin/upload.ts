@@ -1,8 +1,8 @@
-import type { ApiRequest, ApiResponse } from '../_lib/http.ts';
-import { readJsonBody, sendJson, verifyCsrfProtection } from '../_lib/http.ts';
-import { getAuthenticatedSession } from '../_lib/auth.ts';
-import { saveUploadedImage } from '../_lib/storage.ts';
-import { validateAndDecodeImageUpload } from '../_lib/validation.ts';
+import type { ApiRequest, ApiResponse } from '../_lib/http.js';
+import { readJsonBody, sendJson, verifyCsrfProtection } from '../_lib/http.js';
+import { getAuthenticatedSession } from '../_lib/auth.js';
+import { saveUploadedImage } from '../_lib/storage.js';
+import { validateAndDecodeImageUpload } from '../_lib/validation.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'POST') {

@@ -1,11 +1,11 @@
-import type { ApiRequest, ApiResponse } from '../_lib/http.ts';
-import { readJsonBody, sendJson, verifyCsrfProtection } from '../_lib/http.ts';
+import type { ApiRequest, ApiResponse } from '../_lib/http.js';
+import { readJsonBody, sendJson, verifyCsrfProtection } from '../_lib/http.js';
 import {
   claimInitialAdminPassword,
   createSessionSetCookieHeader,
   createSessionToken,
   verifyAdminEmail,
-} from '../_lib/auth.ts';
+} from '../_lib/auth.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'POST') {

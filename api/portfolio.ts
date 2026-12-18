@@ -1,7 +1,7 @@
-import type { ApiRequest, ApiResponse } from './_lib/http.ts';
-import { sendJson } from './_lib/http.ts';
-import { getAuthenticatedSession } from './_lib/auth.ts';
-import { readPortfolioContent } from './_lib/storage.ts';
+import type { ApiRequest, ApiResponse } from './_lib/http.js';
+import { sendJson } from './_lib/http.js';
+import { getAuthenticatedSession } from './_lib/auth.js';
+import { readPortfolioContent } from './_lib/storage.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'GET') {

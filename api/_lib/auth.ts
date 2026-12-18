@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ApiRequest } from './http.ts';
-import { buildSessionCookie, getClientIp, parseCookies } from './http.ts';
+import type { ApiRequest } from './http.js';
+import { buildSessionCookie, getClientIp, parseCookies } from './http.js';
 
 export const SESSION_COOKIE_NAME = 'bismoy_cms_session';
 export const SESSION_TTL_SECONDS = 60 * 60 * 4; // 4 hours

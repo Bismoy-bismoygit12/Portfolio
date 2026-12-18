@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { PortfolioData } from '../../src/types/portfolio.ts';
-import type { UploadFolder } from './validation.ts';
+import type { PortfolioData } from '../../src/types/portfolio.js';
+import type { UploadFolder } from './validation.js';
 
 const MAIN_CONTENT_PATH = 'src/content/portfolio.json';
 const LOCAL_MAIN_FILE = path.resolve(process.cwd(), MAIN_CONTENT_PATH);

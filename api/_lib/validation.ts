@@ -1,4 +1,4 @@
-import type { PortfolioData } from '../../src/types/portfolio.ts';
+import type { PortfolioData } from '../../src/types/portfolio.js';
 
 function isNonEmptyString(val: unknown, maxLen = 400): val is string {
   return typeof val === 'string' && val.trim().length > 0 && val.length <= maxLen;
