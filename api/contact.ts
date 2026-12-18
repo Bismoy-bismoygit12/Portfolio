@@ -1,5 +1,5 @@
-import type { ApiRequest, ApiResponse } from './lib/http.ts';
-import { getClientIp, readJsonBody, sendJson, verifyCsrfProtection } from './lib/http.ts';
+import type { ApiRequest, ApiResponse } from './_lib/http.ts';
+import { getClientIp, readJsonBody, sendJson, verifyCsrfProtection } from './_lib/http.ts';
 
 const contactRateWindow = new Map<string, { count: number; resetAt: number }>();
 

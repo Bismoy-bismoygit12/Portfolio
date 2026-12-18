@@ -41,7 +41,14 @@ export const HomePage: React.FC<HomePageProps> = ({
     let cancelled = false;
     const url = isPreviewDraft ? '/api/portfolio?preview=draft' : '/api/portfolio';
     fetch(url, { cache: 'no-store' })
-      .then((res) => res.json())
+      .then((res) => {
+        // Draft preview needs a signed-in admin; send expired sessions back to the CMS login
+        if (res.status === 401 && isPreviewDraft) {
+          if (!cancelled) onExitPreview();
+          return null;
+        }
+        return res.json();
+      })
       .then((json) => {
         if (!cancelled && json?.ok && json.data) {
           setContent(json.data as PortfolioData);
@@ -53,6 +60,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPreviewDraft]);
 
   // Lenis smooth scroll synchronized with GSAP ScrollTrigger (desktop/tablet when motion allowed)

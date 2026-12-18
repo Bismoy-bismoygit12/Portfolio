@@ -1,6 +1,6 @@
-import type { ApiRequest, ApiResponse } from '../lib/http.ts';
-import { sendJson, verifyCsrfProtection } from '../lib/http.ts';
-import { clearSessionSetCookieHeader } from '../lib/auth.ts';
+import type { ApiRequest, ApiResponse } from '../_lib/http.ts';
+import { sendJson, verifyCsrfProtection } from '../_lib/http.ts';
+import { clearSessionSetCookieHeader } from '../_lib/auth.ts';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'POST') {

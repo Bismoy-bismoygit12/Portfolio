@@ -18,6 +18,7 @@ A futuristic desert sci-fi HUD developer portfolio and database-free GitHub-back
 | Variable | Required | Purpose |
 | :--- | :--- | :--- |
 | `ADMIN_PASSWORD_HASH` | Yes (Production) | `scrypt` password hash (`scrypt$<salt>$<hash>`) for `/admin` login |
+| `SESSION_SECRET` | Optional | 16+ random characters for signing admin session cookies (defaults to a key derived from `ADMIN_PASSWORD_HASH`) |
 | `GITHUB_TOKEN` | Yes (Vercel) | Fine-grained GitHub PAT with `Contents: Read & Write` on this repo |
 | `GITHUB_OWNER` | Yes (Vercel) | GitHub username or org owning the repository |
 | `GITHUB_REPO` | Yes (Vercel) | Repository name |

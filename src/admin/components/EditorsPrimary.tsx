@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import type { PortfolioData, SkillCategory } from '../../types/portfolio';
 import { ImageUploader } from './ImageUploader';
+import { ListTextField } from './ListTextField';
 
 const INPUT_CLASS =
   'w-full px-3.5 py-2 text-sm bg-[#101214] border border-white/15 text-white outline-none focus:border-[#E0983F]';
@@ -199,17 +200,11 @@ export const HeroProfileEditor: React.FC<EditorProps> = ({ data, onChange }) => 
         </div>
         <div>
           <label className={LABEL_CLASS}>ROLES (COMMA SEPARATED)</label>
-          <input
+          <ListTextField
             className={INPUT_CLASS}
-            value={data.hero.roles.join(', ')}
-            onChange={(e) =>
-              updateHero({
-                roles: e.target.value
-                  .split(',')
-                  .map((s) => s.trim())
-                  .filter(Boolean),
-              })
-            }
+            separator=","
+            items={data.hero.roles}
+            onChange={(roles) => updateHero({ roles })}
           />
         </div>
       </div>

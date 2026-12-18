@@ -89,7 +89,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               <span>{uploading ? 'UPLOADING...' : value ? 'REPLACE IMAGE' : 'UPLOAD IMAGE'}</span>
             </button>
             <span className="font-mono text-[10px] text-neutral-500">
-              PNG/JPG/WEBP · max 4 MB
+              PNG/JPG/WEBP · max 3 MB
             </span>
           </div>
         </div>

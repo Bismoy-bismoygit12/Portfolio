@@ -38,7 +38,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education })
                 <div className="p-6 sm:p-7 h-full flex flex-col justify-between gap-8">
                   <div>
                     <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.22em]">
-                      <span style={{ color: 'var(--accent)' }}>0{idx + 1}</span>
+                      <span style={{ color: 'var(--accent)' }}>{String(idx + 1).padStart(2, '0')}</span>
                       <span style={{ color: 'var(--text-subtle)' }}>{item.period}</span>
                     </div>
 

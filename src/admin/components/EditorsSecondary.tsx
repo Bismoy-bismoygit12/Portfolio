@@ -1,4 +1,5 @@
 import React from 'react';
+import { ListTextField } from './ListTextField';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import type {
   AchievementItem,
@@ -164,34 +165,22 @@ export const ProjectsEditor: React.FC<EditorProps> = ({ data, onChange }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className={LABEL_CLASS}>KEY FEATURES (ONE PER LINE)</label>
-                <textarea
-                  rows={3}
+                <ListTextField
+                  multiline
                   className={INPUT_CLASS}
-                  value={proj.features.join('\n')}
-                  onChange={(e) =>
-                    updateProject(idx, {
-                      features: e.target.value
-                        .split('\n')
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
+                  separator={'\n'}
+                  items={proj.features}
+                  onChange={(features) => updateProject(idx, { features })}
                 />
               </div>
               <div>
                 <label className={LABEL_CLASS}>TECH STACK (COMMA SEPARATED)</label>
-                <textarea
-                  rows={3}
+                <ListTextField
+                  multiline
                   className={INPUT_CLASS}
-                  value={proj.techStack.join(', ')}
-                  onChange={(e) =>
-                    updateProject(idx, {
-                      techStack: e.target.value
-                        .split(',')
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
+                  separator=","
+                  items={proj.techStack}
+                  onChange={(techStack) => updateProject(idx, { techStack })}
                 />
               </div>
             </div>
@@ -344,18 +333,12 @@ export const ExperienceEditor: React.FC<EditorProps> = ({ data, onChange }) => {
 
             <div>
               <label className={LABEL_CLASS}>HIGHLIGHTS (ONE PER LINE)</label>
-              <textarea
-                rows={3}
+              <ListTextField
+                multiline
                 className={INPUT_CLASS}
-                value={item.highlights.join('\n')}
-                onChange={(e) =>
-                  updateRole(idx, {
-                    highlights: e.target.value
-                      .split('\n')
-                      .map((s) => s.trim())
-                      .filter(Boolean),
-                  })
-                }
+                separator={'\n'}
+                items={item.highlights}
+                onChange={(highlights) => updateRole(idx, { highlights })}
               />
             </div>
           </div>

@@ -1,7 +1,7 @@
-import type { ApiRequest, ApiResponse } from '../lib/http.ts';
-import { sendJson, verifyCsrfProtection } from '../lib/http.ts';
-import { getAuthenticatedSession } from '../lib/auth.ts';
-import { discardDraftChanges } from '../lib/storage.ts';
+import type { ApiRequest, ApiResponse } from '../_lib/http.ts';
+import { sendJson, verifyCsrfProtection } from '../_lib/http.ts';
+import { getAuthenticatedSession } from '../_lib/auth.ts';
+import { discardDraftChanges } from '../_lib/storage.ts';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'POST') {

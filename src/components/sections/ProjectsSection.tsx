@@ -337,6 +337,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
+              data-lenis-prevent
               aria-label={`${drawerProject.title} technical dossier`}
               className="relative h-full w-full max-w-2xl overflow-y-auto border-l p-6 sm:p-10"
               style={{

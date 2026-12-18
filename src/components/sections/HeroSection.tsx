@@ -21,6 +21,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const reticleRef = useRef<HTMLDivElement | null>(null);
   const [imgError, setImgError] = useState(false);
 
+  // A new portrait URL (CMS edit or draft preview) deserves a fresh load attempt
+  useEffect(() => {
+    setImgError(false);
+  }, [profile.portraitUrl]);
+
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !containerRef.current) return;
@@ -105,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <div className="hero-stagger mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs sm:text-sm uppercase tracking-[0.2em]">
             {hero.roles.map((role, idx) => (
-              <React.Fragment key={role}>
+              <React.Fragment key={`${role}-${idx}`}>
                 {idx > 0 && <span style={{ color: 'var(--accent)' }}>/</span>}
                 <span style={{ color: idx === 0 ? 'var(--accent)' : 'var(--text)' }}>
                   {role}
@@ -152,7 +157,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={socialLinks.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                ariaLabel="Bismoy Bala GitHub profile"
+                ariaLabel={`${profile.name} GitHub profile`}
               >
                 <Github className="h-3.5 w-3.5" />
                 <span>GITHUB</span>
@@ -165,7 +170,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                ariaLabel="Bismoy Bala LinkedIn profile"
+                ariaLabel={`${profile.name} LinkedIn profile`}
               >
                 <Linkedin className="h-3.5 w-3.5" />
                 <span>LINKEDIN</span>

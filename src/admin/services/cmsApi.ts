@@ -121,8 +121,8 @@ export async function uploadAdminImage(
   if (!allowed.includes(file.type)) {
     throw new Error('Only JPEG, PNG, and WebP images are supported.');
   }
-  if (file.size > 4 * 1024 * 1024) {
-    throw new Error('Maximum image size is 4 MB.');
+  if (file.size > 3 * 1024 * 1024) {
+    throw new Error('Maximum image size is 3 MB.');
   }
 
   const base64Data = await new Promise<string>((resolve, reject) => {

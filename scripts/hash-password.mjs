@@ -8,7 +8,8 @@ const rl = readline.createInterface({
 
 rl.question('Enter new Admin CMS password (min 8 chars): ', (password) => {
   rl.close();
-  const trimmed = password.trim();
+  // Do not trim: the login endpoint compares the password exactly as typed
+  const trimmed = password;
   if (trimmed.length < 8) {
     console.error('Error: Password must be at least 8 characters long.');
     process.exit(1);

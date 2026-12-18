@@ -142,9 +142,10 @@ export function validateAndDecodeImageUpload(input: {
   const cleanBase64 = input.base64Data.replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
   const buffer = Buffer.from(cleanBase64, 'base64');
 
-  const maxBytes = 4 * 1024 * 1024;
+  // Vercel caps request bodies at 4.5 MB and base64 adds ~33%, so keep files <= 3 MB
+  const maxBytes = 3 * 1024 * 1024;
   if (buffer.length === 0 || buffer.length > maxBytes) {
-    return { ok: false, error: 'Image size must be between 1 byte and 4 MB.' };
+    return { ok: false, error: 'Image size must be between 1 byte and 3 MB.' };
   }
 
   // Verify magic bytes so spoofed MIME types cannot slip through

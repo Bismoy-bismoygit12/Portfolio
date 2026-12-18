@@ -20,9 +20,33 @@ const loginAttempts = new Map<string, RateLimitRecord>();
 const MAX_LOGIN_FAILURES = 5;
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 
+function stripWrappingQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function getSigningSecret(): string {
   const envSecret = process.env.SESSION_SECRET?.trim();
-  return envSecret && envSecret.length >= 16 ? envSecret : fallbackSigningKey;
+  if (envSecret && envSecret.length >= 16) return envSecret;
+
+  // Serverless functions do not share memory, so a per-process random key would
+  // make a cookie signed by /api/auth/login unverifiable in /api/admin/*.
+  // Derive a stable key from the configured admin hash instead.
+  const adminHash = getActiveAdminHash().hash;
+  if (adminHash) {
+    return crypto
+      .createHash('sha256')
+      .update(`bismoy-cms-session:${adminHash}`)
+      .digest('hex');
+  }
+  return fallbackSigningKey;
 }
 
 export function getExpectedAdminEmail(): string {
@@ -75,7 +99,8 @@ function readClaimedHash(): string | null {
 }
 
 export function getActiveAdminHash(): { hash: string | null; source: 'env' | 'claimed' | 'unconfigured' } {
-  const envHash = process.env.ADMIN_PASSWORD_HASH?.trim();
+  // Tolerate a value pasted with its surrounding quotes (common in host dashboards)
+  const envHash = stripWrappingQuotes(process.env.ADMIN_PASSWORD_HASH || '');
   if (envHash && envHash.startsWith('scrypt$')) {
     return { hash: envHash, source: 'env' };
   }

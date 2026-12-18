@@ -3,8 +3,8 @@ import express from 'express';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import type { ApiRequest, ApiResponse } from './api/lib/http.ts';
-import { parseCookies } from './api/lib/http.ts';
+import type { ApiRequest, ApiResponse } from './api/_lib/http.ts';
+import { parseCookies } from './api/_lib/http.ts';
 import portfolioHandler from './api/portfolio.ts';
 import contactHandler from './api/contact.ts';
 import sessionHandler from './api/auth/session.ts';
@@ -20,7 +20,8 @@ async function startServer() {
   const app = express();
   const httpServer = http.createServer(app);
   const PORT = Number(process.env.PORT) || 3000;
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd =
+    process.env.NODE_ENV === 'production' || process.argv.includes('--production');
   const disableHmr =
     process.env.DISABLE_HMR === 'true' || Boolean(process.env.CONTROL_PLANE_PORT);
 
