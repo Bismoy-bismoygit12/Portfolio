@@ -18,6 +18,7 @@ A futuristic desert sci-fi HUD developer portfolio and database-free GitHub-back
 | Variable | Required | Purpose |
 | :--- | :--- | :--- |
 | `ADMIN_PASSWORD_HASH` | Yes (Production) | `scrypt` password hash (`scrypt$<salt>$<hash>`) for `/admin` login |
+| `ADMIN_TOTP_SECRET` | Optional | Google Authenticator key. When set, `/admin` login also needs the 6-digit code |
 | `SESSION_SECRET` | Optional | 16+ random characters for signing admin session cookies (defaults to a key derived from `ADMIN_PASSWORD_HASH`) |
 | `GITHUB_TOKEN` | Yes (Vercel) | Fine-grained GitHub PAT with `Contents: Read & Write` on this repo |
 | `GITHUB_OWNER` | Yes (Vercel) | GitHub username or org owning the repository |
@@ -53,6 +54,20 @@ node scripts/hash-password.mjs
 ```
 
 Copy the printed `ADMIN_PASSWORD_HASH="scrypt$..."` value.
+
+#### Optional: Google Authenticator for `/admin`
+
+To require a 6-digit Google Authenticator code on top of the password:
+
+```powershell
+node scripts/setup-authenticator.mjs
+```
+
+1. In the Google Authenticator app tap **+**, choose **Enter a setup key**, and type the printed key (type: **Time based**).
+2. Add the printed `ADMIN_TOTP_SECRET="..."` line to `.env`, and to Vercel Environment Variables for production, then redeploy.
+3. The `/admin` sign-in form now shows a code field. Remove the variable to turn the code off again.
+
+Keep the key private. Anyone who has it can generate valid codes.
 
 ### 3. Configure `.env`
 

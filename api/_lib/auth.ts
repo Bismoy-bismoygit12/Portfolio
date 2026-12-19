@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { ApiRequest } from './http.js';
 import { buildSessionCookie, getClientIp, parseCookies } from './http.js';
+import { decodeBase32, verifyTotpCode } from './totp.js';
 
 export const SESSION_COOKIE_NAME = 'bismoy_cms_session';
 export const SESSION_TTL_SECONDS = 60 * 60 * 4; // 4 hours
@@ -133,6 +134,37 @@ export function claimInitialAdminPassword(password: string): { ok: boolean; erro
     { mode: 0o600 }
   );
   return { ok: true };
+}
+
+export type TotpStatus = 'disabled' | 'enabled' | 'misconfigured';
+
+function getTotpSecret(): string {
+  return stripWrappingQuotes(process.env.ADMIN_TOTP_SECRET || '');
+}
+
+/**
+ * Google Authenticator is required as soon as ADMIN_TOTP_SECRET is set.
+ * A value that is set but unusable counts as misconfigured, and login is
+ * refused instead of silently falling back to password only.
+ */
+export function getTotpStatus(): TotpStatus {
+  const secret = getTotpSecret();
+  if (!secret) return 'disabled';
+  const key = decodeBase32(secret);
+  return key && key.length >= 10 ? 'enabled' : 'misconfigured';
+}
+
+// Best effort on serverless, where each instance has its own memory.
+let lastAcceptedTotpStep = -1;
+
+export function verifyAdminTotp(code: string): boolean {
+  if (getTotpStatus() !== 'enabled') return false;
+  const step = verifyTotpCode(getTotpSecret(), code);
+  if (step === null) return false;
+  // A code works once: refuse it, and any older one, after it has been used.
+  if (step <= lastAcceptedTotpStep) return false;
+  lastAcceptedTotpStep = step;
+  return true;
 }
 
 export function checkLoginRateLimit(req: ApiRequest): { allowed: boolean; retryAfterSeconds?: number } {
