@@ -10,6 +10,10 @@
   },
   "rewrites": [
     {
+      "source": "/uploads/:folder/:file",
+      "destination": "/api/media?folder=:folder&file=:file"
+    },
+    {
       "source": "/((?!api/|uploads/|assets/).*)",
       "destination": "/index.html"
     }
