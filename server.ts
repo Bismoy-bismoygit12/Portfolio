@@ -7,6 +7,7 @@ import type { ApiRequest, ApiResponse } from './api/_lib/http.ts';
 import { parseCookies } from './api/_lib/http.ts';
 import portfolioHandler from './api/portfolio.ts';
 import contactHandler from './api/contact.ts';
+import scoresHandler from './api/scores.ts';
 import sessionHandler from './api/auth/session.ts';
 import loginHandler from './api/auth/login.ts';
 import logoutHandler from './api/auth/logout.ts';
@@ -27,6 +28,18 @@ async function startServer() {
 
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '8mb' }));
+  // Malformed or oversized JSON bodies get a JSON error instead of Express's HTML stack page
+  app.use((err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const status = (err as { status?: number } | null)?.status;
+    if (status === 400 || status === 413) {
+      res.status(status).json({
+        ok: false,
+        error: status === 413 ? 'Request body is too large.' : 'Invalid JSON payload.',
+      });
+      return;
+    }
+    next(err);
+  });
   app.use((req, _res, next) => {
     (req as unknown as ApiRequest).cookies = parseCookies(req.headers.cookie);
     next();
@@ -41,6 +54,8 @@ async function startServer() {
   // Public & Contact APIs
   app.get('/api/portfolio', wrap(portfolioHandler));
   app.post('/api/contact', wrap(contactHandler));
+  app.get('/api/scores', wrap(scoresHandler));
+  app.post('/api/scores', wrap(scoresHandler));
 
   // Auth APIs
   app.get('/api/auth/session', wrap(sessionHandler));

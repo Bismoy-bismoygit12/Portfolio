@@ -9,6 +9,7 @@ A futuristic desert sci-fi HUD developer portfolio and database-free GitHub-back
 - **Three Complete Visual Themes**: `Night` (`#14100C` / `#E0983F`), `Dune` (`#F3EBDD` / `#B5651D`), and `Basalt` (`#3B3D3F` / `#E7C58F`), persisted across visits.
 - **Desert Sci-Fi HUD Interface**: Numbered left navigation rail, bottom section strip, circular targeting reticle around the portrait, chamfered geometric plates, subtle canvas dust particles, and desktop targeting cursor.
 - **Portfolio Sections**: Hero, About Dossier & Animated Counters, Technical Loadout (6 categories / 26 skills), Cinematic Project Preview (6 projects + detail drawer), Experience Route Waypoints, Education Plates, Conditional Achievements & Certifications, and Contact Transmission Console.
+- **Arcade — Sand Run**: A canvas space shooter in the desert HUD style. Visitors enter a pilot name, get three heart lives, and the top score with the five best pilots is always shown beside the game (shared through Upstash Redis on Vercel).
 - **Database-Free `/admin` CMS**: Protected by `scrypt` password hashing, HMAC-signed HTTP-only session cookies, login rate limiting, CSRF/Origin checks, draft/preview/publish Git branch workflow, and GitHub repository image uploads (`public/uploads/...`).
 
 ---
@@ -30,6 +31,8 @@ A futuristic desert sci-fi HUD developer portfolio and database-free GitHub-back
 | `RESEND_API_KEY` | Optional | Resend API key, used only when the Gmail values are not set |
 | `RESEND_FROM_EMAIL` | Optional | Sender address verified in Resend |
 | `CONTACT_TO_EMAIL` | Optional | Recipient inbox (default: `bismoybalaxyz@gmail.com`) |
+| `UPSTASH_REDIS_REST_URL` | Yes (Arcade on Vercel) | Upstash Redis REST URL for the shared Sand Run score board (`KV_REST_API_URL` also works) |
+| `UPSTASH_REDIS_REST_TOKEN` | Yes (Arcade on Vercel) | Upstash Redis REST token (`KV_REST_API_TOKEN` also works) |
 
 > Never commit `.env` or real credentials to Git.
 
@@ -132,6 +135,19 @@ Messages arrive from your own Gmail address with the visitor's address in **Repl
 2. Import the repository in [vercel.com](https://vercel.com).
 3. Add all environment variables (`ADMIN_PASSWORD_HASH`, `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_MAIN_BRANCH`, `GITHUB_DRAFT_BRANCH`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `CONTACT_TO_EMAIL`) in **Project Settings -> Environment Variables**.
 4. Deploy. `vercel.json` routes `/api/*` to Vercel Serverless Functions and `/admin` + `/` to the React SPA.
+
+### 8b. Shared Arcade Top Score (Upstash Redis)
+
+Vercel functions cannot keep files between requests, so the Sand Run score board needs a small Redis database. The free Upstash plan is enough.
+
+1. In the Vercel dashboard open the project, go to the **Storage** tab and choose **Create Database**.
+2. Pick **Upstash**, then **Redis**, keep the free plan, and create it.
+3. Connect the database to this project (all environments). Vercel adds the REST URL and token variables for you (`KV_REST_API_URL` / `KV_REST_API_TOKEN` or `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`; the site reads either pair).
+4. **Redeploy** so the new variables are picked up.
+
+Until this is done the game still works, but each visitor only sees the scores from their own device. To clear the board later, delete the `sandrun:scores` key in the Upstash console.
+
+> The Vercel Hobby plan allows 12 serverless functions per deployment. This project uses 11 (`api/**` without `api/_lib`), so keep shared code inside `api/_lib`.
 
 ---
 
