@@ -16,7 +16,8 @@ export const PORTFOLIO_SECTIONS: HudSectionNavItem[] = [
   { id: 'projects', code: '04', label: 'PROJECTS' },
   { id: 'experience', code: '05', label: 'EXPERIENCE' },
   { id: 'education', code: '06', label: 'EDUCATION' },
-  { id: 'contact', code: '07', label: 'CONTACT' },
+  { id: 'arcade', code: '07', label: 'ARCADE' },
+  { id: 'contact', code: '08', label: 'CONTACT' },
 ];
 
 interface HudFrameProps {

@@ -15,6 +15,7 @@ import { ProjectsSection } from '../../components/sections/ProjectsSection';
 import { ExperienceSection } from '../../components/sections/ExperienceSection';
 import { EducationSection } from '../../components/sections/EducationSection';
 import { AchievementsSection } from '../../components/sections/AchievementsSection';
+import { ArcadeSection } from '../../components/sections/ArcadeSection';
 import { ContactSection } from '../../components/sections/ContactSection';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -178,6 +179,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           achievements={content.achievements}
           certifications={content.certifications}
         />
+
+        <ArcadeSection />
 
         <ContactSection
           contact={content.contact}

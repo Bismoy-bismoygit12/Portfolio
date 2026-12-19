@@ -114,7 +114,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     >
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeader
-          index="07"
+          index="08"
           kicker="TRANSMISSION READY"
           title="INITIATE TRANSMISSION"
           subtitle="Direct communication console for software engineering inquiries, collaborations, and opportunities."
