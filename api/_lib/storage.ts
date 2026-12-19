@@ -479,3 +479,39 @@ export async function saveUploadedImage(params: {
   fs.writeFileSync(resolvedPath, params.buffer);
   return { url: publicUrl, storageMode: 'local' };
 }
+
+/**
+ * Reads an uploaded image that the current deployment does not have as a
+ * static file yet. Looks on the draft branch first (fresh uploads land
+ * there), then on main, then on local disk.
+ */
+export async function readUploadedImage(
+  folder: UploadFolder,
+  safeFilename: string
+): Promise<Buffer | null> {
+  const repoFilePath = `public/uploads/${folder}/${encodeURIComponent(safeFilename)}`;
+  const gh = getGitHubConfig();
+
+  if (gh) {
+    for (const branch of [gh.draftBranch, gh.mainBranch]) {
+      const res = await githubFetch(
+        gh,
+        `/contents/${repoFilePath}?ref=${encodeURIComponent(branch)}`,
+        // The raw media type returns the file bytes directly and has no 1 MB limit
+        { headers: { Accept: 'application/vnd.github.raw+json' } }
+      );
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+      if (res.status !== 404) {
+        throw new Error(`GitHub media read failed (${res.status}) on ${branch}`);
+      }
+    }
+    return null;
+  }
+
+  const targetDir = path.resolve(LOCAL_UPLOADS_DIR, folder);
+  const resolvedPath = path.resolve(targetDir, safeFilename);
+  if (!resolvedPath.startsWith(targetDir + path.sep) || !fs.existsSync(resolvedPath)) {
+    return null;
+  }
+  return fs.readFileSync(resolvedPath);
+}

@@ -16,6 +16,7 @@ import adminContentHandler from './api/admin/content.ts';
 import adminPublishHandler from './api/admin/publish.ts';
 import adminDiscardHandler from './api/admin/discard.ts';
 import adminUploadHandler from './api/admin/upload.ts';
+import mediaHandler from './api/media.ts';
 
 async function startServer() {
   const app = express();
@@ -75,6 +76,12 @@ async function startServer() {
   if (fs.existsSync(uploadsDir)) {
     app.use('/uploads', express.static(uploadsDir));
   }
+  // Uploads that are not on disk (e.g. committed to GitHub but not deployed yet)
+  app.get('/uploads/:folder/:file', (req, res) => {
+    const apiReq = req as unknown as ApiRequest;
+    apiReq.query = { folder: req.params.folder, file: req.params.file };
+    return mediaHandler(apiReq, res as unknown as ApiResponse);
+  });
 
   if (!isProd) {
     if (disableHmr) {
