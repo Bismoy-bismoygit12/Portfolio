@@ -36,7 +36,7 @@ export const ProjectSchematic: React.FC<ProjectSchematicProps> = ({ project }) =
       style={{ backgroundColor: 'var(--bg)' }}
     >
       {/* Top schematic bar */}
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em]">
+      <div className="flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-[0.22em]">
         <span style={{ color: 'var(--accent)' }}>SCHEMATIC // {project.schematicKey || project.id}</span>
         <span style={{ color: 'var(--text-subtle)' }}>NO SCREENSHOT ATTACHED</span>
       </div>
@@ -149,7 +149,7 @@ export const ProjectSchematic: React.FC<ProjectSchematicProps> = ({ project }) =
       </div>
 
       {/* Bottom schematic caption */}
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+      <div className="flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-[0.2em]">
         <span style={{ color: 'var(--text-muted)' }}>{project.subtitle}</span>
         <span style={{ color: 'var(--accent)' }}>{project.role}</span>
       </div>

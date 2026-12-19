@@ -88,7 +88,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
 
       {/* Persistent Top HUD Header (Single-row, <= 15% mobile height) */}
       <header
-        className="fixed top-0 right-0 left-0 z-40 h-14 md:h-16 px-4 md:px-8 flex items-center justify-between gap-4 border-b backdrop-blur-md theme-transition lg:top-3 lg:right-3 lg:left-3"
+        className="fixed top-0 right-0 left-0 z-40 h-14 md:h-16 px-3 min-[380px]:px-4 md:px-8 flex items-center justify-between gap-2 min-[380px]:gap-4 hud-safe-x border-b backdrop-blur-md theme-transition lg:top-3 lg:right-3 lg:left-3"
         style={{
           backgroundColor: 'color-mix(in srgb, var(--bg) 84%, transparent)',
           borderColor: 'var(--border)',
@@ -98,10 +98,10 @@ export const HudFrame: React.FC<HudFrameProps> = ({
         <button
           type="button"
           onClick={() => onNavigateSection('home')}
-          className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+          className="flex min-w-0 items-center gap-2 min-[380px]:gap-3 text-left whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
         >
           <span
-            className="chamfer-sm flex h-8 w-8 items-center justify-center font-display text-xs tracking-wider"
+            className="chamfer-sm flex h-9 w-9 shrink-0 items-center justify-center font-display text-xs tracking-wider"
             style={{
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border-strong)',
@@ -111,7 +111,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
             {monogram}
           </span>
           <span
-            className="font-display text-xs md:text-sm uppercase tracking-[0.2em]"
+            className="hidden min-[350px]:inline truncate font-display text-[0.6875rem] min-[380px]:text-xs md:text-sm uppercase tracking-[0.14em] min-[380px]:tracking-[0.2em]"
             style={{ color: 'var(--text)' }}
           >
             {name}
@@ -119,7 +119,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
         </button>
 
         {/* Zone 2: Active Sector Indicator (Desktop) */}
-        <div className="hidden md:flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] whitespace-nowrap shrink-0">
+        <div className="hidden min-[900px]:flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] whitespace-nowrap shrink-0">
           <span style={{ color: 'var(--text-subtle)' }}>CURRENT POSITION</span>
           <span style={{ color: 'var(--border-strong)' }}>/</span>
           <span style={{ color: 'var(--accent)' }}>
@@ -128,7 +128,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
         </div>
 
         {/* Zone 3: 3-Position Theme Switcher + Admin / Mobile Menu */}
-        <div className="flex items-center gap-2 md:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 min-[380px]:gap-2 md:gap-3 shrink-0">
           <div
             role="group"
             aria-label="Theme selector"
@@ -146,7 +146,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
                   type="button"
                   onClick={() => setTheme(item.id)}
                   aria-pressed={active}
-                  className="px-2 md:px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-200 whitespace-nowrap shrink-0"
+                  className="min-h-8 min-w-8 px-2 md:px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] transition-colors duration-200 whitespace-nowrap shrink-0"
                   style={{
                     backgroundColor: active ? 'var(--accent)' : 'transparent',
                     color: active ? 'var(--accent-contrast)' : 'var(--text-muted)',
@@ -164,7 +164,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
             onClick={onOpenAdmin}
             title="Admin CMS"
             aria-label="Open Admin CMS"
-            className="chamfer-sm hidden sm:inline-flex h-8 w-8 items-center justify-center transition-colors hover:border-[var(--accent)]"
+            className="chamfer-sm hidden sm:inline-flex h-9 w-9 items-center justify-center transition-colors hover:border-[var(--accent)]"
             style={{
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
@@ -179,7 +179,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="chamfer-sm inline-flex lg:hidden h-8 w-8 items-center justify-center"
+            className="chamfer-sm inline-flex lg:hidden h-9 w-9 items-center justify-center"
             style={{
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
@@ -194,7 +194,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
       {/* Draft Preview Banner when previewing unpublished CMS changes */}
       {isPreviewDraft && (
         <div
-          className="fixed top-14 md:top-16 lg:top-[76px] left-1/2 -translate-x-1/2 z-40 chamfer-sm px-4 py-1.5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] shadow-md"
+          className="fixed top-14 md:top-16 lg:top-[4.75rem] left-1/2 -translate-x-1/2 z-40 chamfer-sm max-w-[calc(100vw-1.5rem)] px-4 py-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-mono text-[0.6875rem] uppercase tracking-[0.16em] shadow-md"
           style={{
             backgroundColor: 'var(--accent)',
             color: 'var(--accent-contrast)',
@@ -235,7 +235,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
                 }}
               />
               <span
-                className="font-mono text-[10px] tracking-[0.2em] tabular-nums transition-colors duration-200"
+                className="font-mono text-[0.625rem] tracking-[0.2em] tabular-nums transition-colors duration-200"
                 style={{
                   color: isActive ? 'var(--accent)' : 'var(--text-subtle)',
                 }}
@@ -243,7 +243,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
                 {item.code}
               </span>
               <span
-                className={`font-mono text-[10px] tracking-[0.2em] transition-all duration-200 ${
+                className={`font-mono text-[0.625rem] tracking-[0.2em] transition-all duration-200 ${
                   isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1 group-hover:opacity-80 group-hover:translate-x-0'
                 }`}
                 style={{ color: isActive ? 'var(--text)' : 'var(--text-muted)' }}
@@ -271,7 +271,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigateSection(item.id)}
-                className="px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-150"
+                className="px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-150"
                 style={{
                   color: isActive ? 'var(--accent)' : 'var(--text-muted)',
                   borderBottom: isActive ? '1px solid var(--accent)' : '1px solid transparent',
@@ -285,7 +285,7 @@ export const HudFrame: React.FC<HudFrameProps> = ({
 
         <div className="flex items-center gap-2 shrink-0">
           <span
-            className="font-mono text-[10px] tabular-nums tracking-[0.2em]"
+            className="font-mono text-[0.625rem] tabular-nums tracking-[0.2em]"
             style={{ color: 'var(--text-subtle)' }}
           >
             {currentItem.code} / 0{PORTFOLIO_SECTIONS.length}
@@ -317,12 +317,12 @@ export const HudFrame: React.FC<HudFrameProps> = ({
       {mobileMenuOpen && (
         <div
           data-lenis-prevent
-          className="fixed inset-0 top-14 md:top-16 z-40 flex flex-col justify-between overflow-y-auto p-6 lg:hidden backdrop-blur-lg"
+          className="fixed inset-0 top-14 md:top-16 z-40 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain p-5 sm:p-6 lg:hidden backdrop-blur-lg hud-safe-x hud-safe-bottom"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--bg) 96%, transparent)',
           }}
         >
-          <nav className="flex flex-col gap-2" aria-label="Mobile section navigation">
+          <nav className="grid grid-cols-1 landscape:grid-cols-2 gap-2" aria-label="Mobile section navigation">
             {PORTFOLIO_SECTIONS.map((item) => {
               const isActive = item.id === activeSection;
               return (

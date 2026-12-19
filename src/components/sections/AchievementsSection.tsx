@@ -35,7 +35,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
           {achievements.length > 0 && (
             <div className="space-y-4">
               <div
-                className="font-mono text-[11px] uppercase tracking-[0.22em]"
+                className="font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                 style={{ color: 'var(--accent)' }}
               >
                 ACHIEVEMENTS
@@ -43,7 +43,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
               {achievements.map((item) => (
                 <HudPanel key={item.id} chamferSize="sm">
                   <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
                       <span style={{ color: 'var(--text-muted)' }}>{item.issuer}</span>
                       <span style={{ color: 'var(--accent)' }}>{item.date}</span>
                     </div>
@@ -70,7 +70,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
           {certifications.length > 0 && (
             <div className="space-y-4">
               <div
-                className="font-mono text-[11px] uppercase tracking-[0.22em]"
+                className="font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                 style={{ color: 'var(--accent)' }}
               >
                 CERTIFICATIONS
@@ -79,7 +79,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                 <HudPanel key={cert.id} chamferSize="sm">
                   <div className="p-5 flex items-start justify-between gap-4">
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: 'var(--text-muted)' }}>
+                      <div className="font-mono text-[0.625rem] uppercase tracking-[0.2em]" style={{ color: 'var(--text-muted)' }}>
                         {cert.issuer} · {cert.date}
                       </div>
                       <h3
@@ -94,7 +94,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.16em] shrink-0 hover:underline"
+                        className="inline-flex items-center gap-1 font-mono text-[0.6875rem] uppercase tracking-[0.16em] shrink-0 hover:underline"
                         style={{ color: 'var(--accent)' }}
                       >
                         <span>VERIFY</span>

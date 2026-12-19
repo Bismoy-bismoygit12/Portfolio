@@ -132,7 +132,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <Phone className="h-4 w-4 mt-1 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
                       PHONE
@@ -155,7 +155,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <Mail className="h-4 w-4 mt-1 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
                       EMAIL
@@ -175,7 +175,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <MapPin className="h-4 w-4 mt-1 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
                       LOCATION
@@ -241,7 +241,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="block mb-2 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       SENDER NAME *
@@ -266,7 +266,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="block mb-2 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       RETURN EMAIL *
@@ -292,7 +292,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
+                    className="block mb-2 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                     style={{ color: 'var(--text-muted)' }}
                   >
                     SUBJECT *
@@ -317,7 +317,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block mb-2 font-mono text-[10px] uppercase tracking-[0.22em]"
+                    className="block mb-2 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                     style={{ color: 'var(--text-muted)' }}
                   >
                     MESSAGE *
@@ -361,7 +361,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       {status === 'error' && (
                         <a
                           href={`mailto:${contact.email}?subject=${encodeURIComponent(subject || 'Portfolio Inquiry')}`}
-                          className="inline-block font-mono text-[11px] underline underline-offset-4"
+                          className="inline-block font-mono text-[0.6875rem] underline underline-offset-4"
                           style={{ color: 'var(--accent)' }}
                         >
                           Open direct email client ({contact.email})
@@ -384,7 +384,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </MagneticButton>
 
                   <span
-                    className="font-mono text-[10px] uppercase tracking-[0.18em]"
+                    className="font-mono text-[0.625rem] uppercase tracking-[0.18em]"
                     style={{ color: 'var(--text-subtle)' }}
                   >
                     DIRECT TO {contact.email}

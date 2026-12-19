@@ -24,7 +24,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education })
           title="Education"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {education.map((item, idx) => (
             <motion.div
               key={item.id}
@@ -35,15 +35,15 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education })
               className="h-full"
             >
               <HudPanel accentCorner={idx === 0} chamferSize="md" className="h-full">
-                <div className="p-6 sm:p-7 h-full flex flex-col justify-between gap-8">
+                <div className="p-6 sm:p-7 h-full flex flex-col md:max-lg:flex-row md:max-lg:items-end justify-between gap-8">
                   <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.22em]">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[0.625rem] uppercase tracking-[0.22em]">
                       <span style={{ color: 'var(--accent)' }}>{String(idx + 1).padStart(2, '0')}</span>
                       <span style={{ color: 'var(--text-subtle)' }}>{item.period}</span>
                     </div>
 
                     <h3
-                      className="mt-4 font-display text-base sm:text-lg uppercase tracking-[0.08em] leading-snug"
+                      className="mt-4 font-display text-base sm:text-lg lg:text-base xl:text-lg uppercase tracking-[0.08em] leading-snug break-words hyphens-auto"
                       style={{ color: 'var(--text)' }}
                     >
                       {item.degree}
@@ -63,7 +63,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ education })
                     style={{ borderColor: 'var(--border)' }}
                   >
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
                       {item.highlightLabel}

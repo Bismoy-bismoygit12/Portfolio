@@ -237,7 +237,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
   if (loadingSession) {
     return (
       <div
-        className="min-h-screen flex items-center justify-center font-mono text-xs uppercase tracking-[0.22em]"
+        className="min-h-svh flex items-center justify-center font-mono text-xs uppercase tracking-[0.22em]"
         style={{ backgroundColor: '#101214', color: '#E0983F' }}
       >
         VERIFYING CMS SESSION...
@@ -270,7 +270,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-svh flex flex-col"
       style={{ backgroundColor: '#101214', color: '#ECEBE7' }}
     >
       {/* Top CMS Bar */}
@@ -287,7 +287,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
             <div className="font-display text-xs sm:text-sm uppercase tracking-[0.14em] text-white">
               PORTFOLIO CMS
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+            <div className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-neutral-400">
               {dirty
                 ? 'UNSAVED LOCAL EDITS'
                 : hasUnpublishedChanges
@@ -303,7 +303,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
             type="button"
             onClick={handleSaveDraft}
             disabled={busyAction !== null}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] border border-white/15 bg-[#1C2024] text-white hover:border-[#E0983F] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] border border-white/15 bg-[#1C2024] text-white hover:border-[#E0983F] disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5 text-[#E0983F]" />
             <span>{busyAction === 'save' ? 'Saving...' : 'Save Draft'}</span>
@@ -313,7 +313,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
             type="button"
             onClick={handlePreview}
             disabled={busyAction !== null}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] border border-white/15 bg-[#1C2024] text-white hover:border-[#E0983F] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] border border-white/15 bg-[#1C2024] text-white hover:border-[#E0983F] disabled:opacity-50"
           >
             <Eye className="h-3.5 w-3.5 text-[#E0983F]" />
             <span>Preview</span>
@@ -323,7 +323,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
             type="button"
             onClick={() => setConfirmDialog('publish')}
             disabled={busyAction !== null}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] bg-[#E0983F] text-[#14100C] font-semibold hover:brightness-110 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] bg-[#E0983F] text-[#14100C] font-semibold hover:brightness-110 disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
             <span>{busyAction === 'publish' ? 'Publishing...' : 'Publish'}</span>
@@ -333,7 +333,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
             type="button"
             onClick={() => setConfirmDialog('discard')}
             disabled={busyAction !== null || (!hasUnpublishedChanges && !dirty)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] border border-red-500/30 text-red-300 hover:bg-red-500/10 disabled:opacity-35"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] border border-red-500/30 text-red-300 hover:bg-red-500/10 disabled:opacity-35"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Discard</span>
@@ -342,7 +342,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] border border-white/10 text-neutral-400 hover:text-white"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] border border-white/10 text-neutral-400 hover:text-white"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Logout</span>

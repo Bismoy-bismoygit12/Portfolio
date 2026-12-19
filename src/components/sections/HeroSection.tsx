@@ -80,12 +80,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       ref={containerRef}
       onMouseMove={handleParallaxMove}
       onMouseLeave={handleParallaxLeave}
-      className="relative min-h-screen flex items-center pt-24 pb-20 lg:pt-28 lg:pb-24 px-5 sm:px-8 lg:pl-36 lg:pr-16"
+      className="relative min-h-svh flex items-center pt-24 pb-20 lg:pt-28 lg:pb-24 px-5 sm:px-8 lg:pl-36 lg:pr-16"
     >
       <div className="mx-auto w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Column: Identity & Command Actions */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <div className="hero-stagger mb-5 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em]">
+          <div className="hero-stagger mb-5 flex flex-wrap items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.24em]">
             <span style={{ color: 'var(--accent)' }}>{hero.kicker}</span>
             <span style={{ color: 'var(--border-strong)' }}>/</span>
             <span style={{ color: 'var(--text-muted)' }}>{hero.statusLabel}</span>
@@ -95,13 +95,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <h1 className="hero-stagger font-display uppercase tracking-[0.09em] leading-[1.06] text-balance">
             <span
-              className="block text-3xl sm:text-5xl xl:text-[54px]"
+              className="block text-3xl sm:text-5xl xl:text-[3.375rem]"
               style={{ color: 'var(--text-muted)' }}
             >
               {hero.headlineFirst}
             </span>
             <span
-              className="block text-4xl sm:text-6xl xl:text-[68px] mt-1"
+              className="block text-4xl sm:text-6xl xl:text-[4.25rem] mt-1"
               style={{ color: 'var(--text)' }}
             >
               {hero.headlineLast}
@@ -127,7 +127,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </p>
 
           <p
-            className="hero-stagger mt-6 max-w-xl text-base sm:text-[17px] leading-relaxed"
+            className="hero-stagger mt-6 max-w-xl text-base sm:text-[1.0625rem] leading-relaxed"
             style={{ color: 'var(--text-muted)' }}
           >
             {hero.summary}
@@ -180,7 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Motto line */}
           <div
-            className="hero-stagger mt-10 pt-5 border-t w-full max-w-xl flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em]"
+            className="hero-stagger mt-10 pt-5 border-t w-full max-w-xl flex items-center justify-between gap-4 font-mono text-[0.6875rem] tracking-[0.12em]"
             style={{ borderColor: 'var(--border)', color: 'var(--text-subtle)' }}
           >
             <span>&ldquo;{profile.tagline}&rdquo;</span>
@@ -274,7 +274,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Technical Reticle Corner Label */}
             <div
-              className="absolute -bottom-3 left-1/2 -translate-x-1/2 chamfer-sm px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] whitespace-nowrap"
+              className="absolute -bottom-3 left-1/2 -translate-x-1/2 chamfer-sm px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.22em] whitespace-nowrap"
               style={{
                 backgroundColor: 'var(--surface)',
                 border: '1px solid var(--border-strong)',

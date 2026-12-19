@@ -253,7 +253,7 @@ export const ArcadeSection: React.FC = () => {
     : `${pilot} — run recorded`;
 
   const overlayClass =
-    'absolute inset-0 flex flex-col items-center justify-center px-6 py-8 text-center';
+    'absolute inset-0 flex flex-col items-center justify-center-safe overflow-y-auto px-4 py-4 sm:px-6 sm:py-8 text-center';
   const overlayStyle: React.CSSProperties = {
     backgroundColor: 'rgba(15, 11, 8, 0.8)',
     color: SCREEN.text,
@@ -287,7 +287,7 @@ export const ArcadeSection: React.FC = () => {
               className="chamfer-md relative mx-auto lg:mx-0 overflow-hidden"
               style={{
                 // Sized so the whole screen fits between the fixed header and the bottom strip
-                width: `min(100%, ${SAND_RUN_WIDTH}px, max(240px, calc((100svh - 190px) * ${SAND_RUN_WIDTH} / ${SAND_RUN_HEIGHT})))`,
+                width: `min(100%, ${SAND_RUN_WIDTH}px, max(260px, calc((100svh - var(--arcade-chrome, 190px)) * ${SAND_RUN_WIDTH} / ${SAND_RUN_HEIGHT})))`,
                 aspectRatio: `${SAND_RUN_WIDTH} / ${SAND_RUN_HEIGHT}`,
                 backgroundColor: '#120D09',
                 border: '1px solid var(--border-strong)',
@@ -328,7 +328,7 @@ export const ArcadeSection: React.FC = () => {
                   <form onSubmit={handleStart} noValidate className="flex w-full flex-col items-center">
                     <label
                       htmlFor="arcade-pilot-name"
-                      className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em]"
+                      className="mb-2 font-mono text-[0.6875rem] uppercase tracking-[0.2em]"
                       style={{ color: SCREEN.muted }}
                     >
                       Pilot name
@@ -423,7 +423,7 @@ export const ArcadeSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleRename}
-                    className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] underline underline-offset-4"
+                    className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.12em] underline underline-offset-4"
                     style={{ color: SCREEN.muted }}
                   >
                     Change pilot name
@@ -438,7 +438,7 @@ export const ArcadeSection: React.FC = () => {
             <HudPanel accentCorner>
               <div className="p-5 md:p-6">
                 <div
-                  className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em]"
+                  className="mb-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                   style={{ color: 'var(--text-subtle)' }}
                 >
                   Top score
@@ -468,13 +468,13 @@ export const ArcadeSection: React.FC = () => {
             <HudPanel>
               <div className="p-5 md:p-6">
                 <div
-                  className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em]"
+                  className="mb-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                   style={{ color: 'var(--text-subtle)' }}
                 >
                   Best pilots
                 </div>
                 {board.length > 0 ? (
-                  <ol className="font-mono text-[13px]">
+                  <ol className="font-mono text-[0.8125rem]">
                     {board.map((entry, i) => {
                       const mine = Boolean(pilot) && entry.name === pilot;
                       return (
@@ -505,7 +505,7 @@ export const ArcadeSection: React.FC = () => {
                   </p>
                 )}
                 {boardLoaded && !isShared && (
-                  <p className="mt-3 font-mono text-[11px] leading-relaxed" style={{ color: 'var(--text-subtle)' }}>
+                  <p className="mt-3 font-mono text-[0.6875rem] leading-relaxed" style={{ color: 'var(--text-subtle)' }}>
                     Scores are being kept on this device.
                   </p>
                 )}
@@ -515,7 +515,7 @@ export const ArcadeSection: React.FC = () => {
             <HudPanel>
               <div className="p-5 md:p-6">
                 <div
-                  className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em]"
+                  className="mb-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                   style={{ color: 'var(--text-subtle)' }}
                 >
                   How to play
@@ -530,7 +530,7 @@ export const ArcadeSection: React.FC = () => {
                     You have {MAX_LIVES} lives. Every hit takes one, and the run ends when all are gone.
                   </span>
                 </p>
-                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[13px]">
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[0.8125rem]">
                   <dt className="font-mono whitespace-nowrap" style={{ color: 'var(--text)' }}>← → ↑ ↓ / WASD</dt>
                   <dd style={{ color: 'var(--text-muted)' }}>Steer the skimmer</dd>
                   <dt className="font-mono" style={{ color: 'var(--text)' }}>Space</dt>

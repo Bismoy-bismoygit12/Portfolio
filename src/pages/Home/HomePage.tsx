@@ -139,7 +139,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-svh">
       <Preloader monogram={content.profile.monogram} name={content.profile.name} />
       <AtmosphereCanvas />
       <ReticleCursor />
@@ -189,17 +189,17 @@ export const HomePage: React.FC<HomePageProps> = ({
       </main>
 
       <footer
-        className="relative z-10 border-t px-5 sm:px-8 lg:pl-36 lg:pr-16 py-8 lg:mb-10"
+        className="relative z-10 border-t px-5 sm:px-8 lg:pl-36 lg:pr-16 py-6 lg:mb-10 hud-safe-bottom"
         style={{ borderColor: 'var(--border)' }}
       >
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 font-mono text-[0.6875rem] uppercase tracking-[0.18em]">
           <span style={{ color: 'var(--text-muted)' }}>
             {content.profile.name} · {content.profile.portfolioYear}
           </span>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6">
             <a
               href={`mailto:${content.contact.email}`}
-              className="hover:underline underline-offset-4"
+              className="inline-flex min-h-10 items-center break-all hover:underline underline-offset-4"
               style={{ color: 'var(--accent)' }}
             >
               {content.contact.email}
@@ -207,7 +207,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={onOpenAdmin}
-              className="hover:underline underline-offset-4"
+              className="inline-flex min-h-10 items-center hover:underline underline-offset-4"
               style={{ color: 'var(--text-subtle)' }}
             >
               ADMIN
