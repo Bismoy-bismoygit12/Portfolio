@@ -38,14 +38,14 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+        <span className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400">
           {label}
         </span>
         {value && (
           <button
             type="button"
             onClick={() => onChange('')}
-            className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-red-300 hover:text-red-200"
+            className="inline-flex items-center gap-1 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-red-300 hover:text-red-200"
           >
             <X className="h-3 w-3" />
             <span>Remove</span>
@@ -62,16 +62,16 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             className="h-16 w-24 object-cover border border-white/15 shrink-0"
           />
         ) : (
-          <div className="h-16 w-24 flex items-center justify-center border border-dashed border-white/15 font-mono text-[10px] text-neutral-500 shrink-0">
+          <div className="h-16 w-24 flex items-center justify-center border border-dashed border-white/15 font-mono text-[0.625rem] text-neutral-500 shrink-0">
             NO IMAGE
           </div>
         )}
 
-        <div className="flex-1 min-w-0 space-y-1.5">
-          <div className="font-mono text-[11px] text-neutral-300 truncate">
+        <div className="w-full flex-1 min-w-0 space-y-1.5">
+          <div className="font-mono text-[0.6875rem] text-neutral-300 truncate">
             {value || 'Default schematic wireframe active'}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <input
               ref={inputRef}
               type="file"
@@ -83,12 +83,12 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={uploading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] bg-white/10 text-white hover:bg-white/15 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] bg-white/10 text-white hover:bg-white/15 disabled:opacity-50"
             >
               <Upload className="h-3.5 w-3.5 text-[#E0983F]" />
               <span>{uploading ? 'UPLOADING...' : value ? 'REPLACE IMAGE' : 'UPLOAD IMAGE'}</span>
             </button>
-            <span className="font-mono text-[10px] text-neutral-500">
+            <span className="font-mono text-[0.625rem] text-neutral-500">
               PNG/JPG/WEBP · max 3 MB
             </span>
           </div>

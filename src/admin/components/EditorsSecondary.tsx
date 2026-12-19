@@ -13,7 +13,7 @@ import { ImageUploader } from './ImageUploader';
 const INPUT_CLASS =
   'w-full px-3.5 py-2 text-sm bg-[#101214] border border-white/15 text-white outline-none focus:border-[#E0983F]';
 const LABEL_CLASS =
-  'block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400';
+  'block mb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400';
 
 interface EditorProps {
   data: PortfolioData;
@@ -55,7 +55,7 @@ export const ProjectsEditor: React.FC<EditorProps> = ({ data, onChange }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white">
           Projects Manager
         </h2>
@@ -243,7 +243,7 @@ export const ExperienceEditor: React.FC<EditorProps> = ({ data, onChange }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <h2 className="font-display text-lg uppercase tracking-[0.14em] text-white">
           Experience &amp; Leadership
         </h2>
@@ -447,7 +447,7 @@ export const EducationCredentialsEditor: React.FC<EditorProps> = ({ data, onChan
 
       {/* Achievements */}
       <div className="pt-6 border-t border-white/10 space-y-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div>
             <h3 className="font-display text-base uppercase tracking-[0.14em] text-white">
               Achievements
@@ -531,7 +531,7 @@ export const EducationCredentialsEditor: React.FC<EditorProps> = ({ data, onChan
 
       {/* Certifications */}
       <div className="pt-6 border-t border-white/10 space-y-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div>
             <h3 className="font-display text-base uppercase tracking-[0.14em] text-white">
               Certifications

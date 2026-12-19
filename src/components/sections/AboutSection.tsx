@@ -45,7 +45,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
             {about.paragraphs.map((para, index) => (
               <p
                 key={index}
-                className="text-base md:text-[17px] leading-[1.75]"
+                className="text-base md:text-[1.0625rem] leading-[1.75]"
                 style={{ color: index === 0 ? 'var(--text)' : 'var(--text-muted)' }}
               >
                 {para}
@@ -61,7 +61,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                 {about.languages.map((lang) => (
                   <div key={lang.id}>
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
                       LANGUAGE
@@ -89,7 +89,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                 <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                       style={{ color: 'var(--accent)' }}
                     >
                       PROFESSIONAL REFERENCE
@@ -109,7 +109,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                   </div>
                   <a
                     href={`mailto:${about.reference.email}`}
-                    className="inline-flex items-center gap-2 font-mono text-xs hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-9 items-center gap-2 font-mono text-xs hover:underline underline-offset-4 break-all"
                     style={{ color: 'var(--accent)' }}
                   >
                     <Mail className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                 <HudPanel key={stat.id} accentCorner={idx === 0} chamferSize="sm">
                   <div className="p-5 flex flex-col justify-between h-full">
                     <div
-                      className="font-mono text-[10px] uppercase tracking-[0.2em]"
+                      className="font-mono text-[0.625rem] uppercase tracking-[0.2em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
                       {String(idx + 1).padStart(2, '0')}
@@ -140,7 +140,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                       <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                     </div>
                     <div
-                      className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] leading-snug"
+                      className="mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] leading-snug"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       {stat.label}
@@ -153,12 +153,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
             {/* Core Expertise Grid */}
             <div>
               <div
-                className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em]"
+                className="mb-4 font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                 style={{ color: 'var(--text-subtle)' }}
               >
                 CORE EXPERTISE
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
                 {about.coreExpertise.map((item, idx) => {
                   const Icon = expertiseIconMap[item.iconKey] || Code2;
                   return (
@@ -174,7 +174,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                           <div className="flex items-center gap-3 mb-3">
                             <Icon className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
                             <h3
-                              className="font-display text-xs uppercase tracking-[0.14em]"
+                              className="min-w-0 font-display text-xs uppercase tracking-[0.14em] break-words"
                               style={{ color: 'var(--text)' }}
                             >
                               {item.title}

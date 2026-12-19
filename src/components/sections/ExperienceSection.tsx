@@ -114,7 +114,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
                       }`,
                     }}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
                       <span style={{ color: selected ? 'var(--accent)' : 'var(--text-subtle)' }}>
                         ROLE {code} · {item.type.toUpperCase()}
                       </span>
@@ -157,7 +157,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
                     >
                       <div>
                         <span
-                          className="font-mono text-[11px] uppercase tracking-[0.22em]"
+                          className="font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                           style={{ color: 'var(--accent)' }}
                         >
                           WAYPOINT {String(selectedIndex + 1).padStart(2, '0')} ·{' '}
@@ -191,7 +191,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
 
                     <div>
                       <div
-                        className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em]"
+                        className="mb-4 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                         style={{ color: 'var(--text-subtle)' }}
                       >
                         OPERATIONAL RESPONSIBILITIES
@@ -204,7 +204,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
                             style={{ color: 'var(--text)' }}
                           >
                             <span
-                              className="font-mono text-[11px] tabular-nums mt-1 shrink-0"
+                              className="font-mono text-[0.6875rem] tabular-nums mt-1 shrink-0"
                               style={{ color: 'var(--accent)' }}
                             >
                               {String(bIdx + 1).padStart(2, '0')}
@@ -218,7 +218,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
                 </AnimatePresence>
 
                 <div
-                  className="mt-8 pt-4 border-t flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]"
+                  className="mt-8 pt-4 border-t flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-[0.2em]"
                   style={{ borderColor: 'var(--border)', color: 'var(--text-subtle)' }}
                 >
                   <span>VERIFIED RECORD</span>

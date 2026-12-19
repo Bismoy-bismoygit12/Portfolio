@@ -7,7 +7,7 @@ import { ListTextField } from './ListTextField';
 const INPUT_CLASS =
   'w-full px-3.5 py-2 text-sm bg-[#101214] border border-white/15 text-white outline-none focus:border-[#E0983F]';
 const LABEL_CLASS =
-  'block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400';
+  'block mb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400';
 
 interface EditorProps {
   data: PortfolioData;
@@ -47,7 +47,7 @@ export const OverviewPanel: React.FC<{
             key={card.label}
             className="p-4 bg-[#181B1F] border border-white/10"
           >
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+            <div className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400">
               {card.label}
             </div>
             <div className="mt-2 font-display text-3xl text-[#E0983F] tabular-nums">
@@ -59,7 +59,7 @@ export const OverviewPanel: React.FC<{
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-5 bg-[#181B1F] border border-white/10 space-y-2">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+          <div className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400">
             PUBLISHING STATUS
           </div>
           <div className="font-mono text-sm text-white">
@@ -73,7 +73,7 @@ export const OverviewPanel: React.FC<{
         </div>
 
         <div className="p-5 bg-[#181B1F] border border-white/10 space-y-2">
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+          <div className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400">
             STORAGE BACKEND
           </div>
           <div className="font-mono text-sm text-[#E0983F]">

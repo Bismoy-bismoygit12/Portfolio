@@ -71,7 +71,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center p-6"
+      className="min-h-svh flex items-center justify-center p-6"
       style={{ backgroundColor: '#101214', color: '#ECEBE7' }}
     >
       <div
@@ -95,7 +95,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           <button
             type="button"
             onClick={onReturnHome}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400 hover:text-white"
+            className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-neutral-400 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>SITE</span>
@@ -123,7 +123,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
             <div>
               <label
                 htmlFor="admin-email"
-                className="block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400"
+                className="block mb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400"
               >
                 ADMINISTRATOR EMAIL
               </label>
@@ -142,7 +142,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
             <div>
               <label
                 htmlFor="admin-password"
-                className="block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400"
+                className="block mb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400"
               >
                 {isClaimFlow ? 'NEW ADMIN PASSWORD' : 'ADMINISTRATOR PASSWORD'}
               </label>
@@ -162,7 +162,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
               <div>
                 <label
                   htmlFor="admin-confirm"
-                  className="block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400"
+                  className="block mb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400"
                 >
                   CONFIRM PASSWORD
                 </label>
@@ -183,7 +183,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
               <div>
                 <label
                   htmlFor="admin-code"
-                  className="block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400"
+                  className="block mb-1.5 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-neutral-400"
                 >
                   GOOGLE AUTHENTICATOR CODE
                 </label>

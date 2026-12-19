@@ -22,7 +22,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="mb-10 md:mb-14"
     >
-      <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em]">
+      <div className="mb-3 flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.24em]">
         <span className="tabular-nums" style={{ color: 'var(--accent)' }}>
           {index}
         </span>

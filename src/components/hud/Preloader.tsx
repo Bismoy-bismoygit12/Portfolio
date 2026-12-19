@@ -76,7 +76,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ monogram, name, onComplete
 
             <div className="flex flex-col items-center gap-1.5 text-center">
               <span
-                className="font-mono text-[11px] uppercase tracking-[0.28em]"
+                className="font-mono text-[0.6875rem] uppercase tracking-[0.28em]"
                 style={{ color: 'var(--accent)' }}
               >
                 PORTFOLIO / 001

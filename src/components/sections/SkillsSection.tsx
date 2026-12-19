@@ -37,7 +37,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Category Navigation Rail */}
           <div
-            className="lg:col-span-4 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0"
+            className="lg:col-span-4 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0 hud-scroll-strip"
             role="tablist"
             aria-label="Skill categories"
           >
@@ -62,7 +62,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="font-mono text-[11px] tabular-nums"
+                      className="font-mono text-[0.6875rem] tabular-nums"
                       style={{
                         color: selected ? 'var(--accent)' : 'var(--text-subtle)',
                       }}
@@ -70,7 +70,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                       {cat.code || String(idx + 1).padStart(2, '0')}
                     </span>
                     <span
-                      className="font-display text-xs uppercase tracking-[0.12em] truncate"
+                      className="font-display text-xs uppercase tracking-[0.12em] whitespace-nowrap lg:whitespace-normal lg:break-words"
                       style={{
                         color: selected ? 'var(--text)' : 'var(--text-muted)',
                       }}
@@ -79,7 +79,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                     </span>
                   </div>
                   <span
-                    className="font-mono text-[11px] tabular-nums shrink-0"
+                    className="font-mono text-[0.6875rem] tabular-nums shrink-0"
                     style={{ color: 'var(--text-subtle)' }}
                   >
                     {cat.skills.length}
@@ -108,7 +108,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                       >
                         <div>
                           <span
-                            className="font-mono text-[10px] uppercase tracking-[0.24em]"
+                            className="font-mono text-[0.625rem] uppercase tracking-[0.24em]"
                             style={{ color: 'var(--accent)' }}
                           >
                             DISCIPLINE {activeCategory.code}
@@ -152,7 +152,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                               {skill}
                             </span>
                             <span
-                              className="font-mono text-[10px] tabular-nums"
+                              className="font-mono text-[0.625rem] tabular-nums"
                               style={{ color: 'var(--accent)' }}
                             >
                               {String(sIdx + 1).padStart(2, '0')}
@@ -170,7 +170,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
 
                 {/* Complete Index Summary Footer */}
                 <div
-                  className="mt-8 pt-4 border-t flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em]"
+                  className="mt-8 pt-4 border-t flex flex-wrap items-center justify-between gap-2 font-mono text-[0.625rem] uppercase tracking-[0.2em]"
                   style={{ borderColor: 'var(--border)', color: 'var(--text-subtle)' }}
                 >
                   <span>LOADOUT VERIFIED</span>

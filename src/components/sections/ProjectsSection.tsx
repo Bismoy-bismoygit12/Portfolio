@@ -102,7 +102,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Numbered Project Rail (01–06) */}
           <div
-            className="lg:col-span-4 flex flex-row lg:flex-col gap-2.5 overflow-x-auto pb-2 lg:pb-0"
+            className="lg:col-span-4 flex flex-row lg:flex-col gap-2.5 overflow-x-auto pb-2 lg:pb-0 hud-scroll-strip"
             role="tablist"
             aria-label="Project selector"
           >
@@ -128,7 +128,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="font-mono text-[10px] tabular-nums tracking-[0.22em]"
+                      className="font-mono text-[0.625rem] tabular-nums tracking-[0.22em]"
                       style={{
                         color: selected ? 'var(--accent)' : 'var(--text-subtle)',
                       }}
@@ -137,7 +137,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     </span>
                   </div>
                   <div
-                    className="mt-1 font-display text-xs sm:text-sm uppercase tracking-[0.1em] truncate"
+                    className="mt-1 font-display text-xs sm:text-sm uppercase tracking-[0.1em] truncate lg:whitespace-normal lg:break-words"
                     style={{
                       color: selected ? 'var(--text)' : 'var(--text-muted)',
                     }}
@@ -190,13 +190,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span
-                          className="font-mono text-[11px] uppercase tracking-[0.22em]"
+                          className="font-mono text-[0.6875rem] uppercase tracking-[0.22em]"
                           style={{ color: 'var(--accent)' }}
                         >
                           {formattedIndex} — {activeProject.subtitle}
                         </span>
                         <span
-                          className="font-mono text-[11px] uppercase tracking-[0.2em]"
+                          className="font-mono text-[0.6875rem] uppercase tracking-[0.2em]"
                           style={{ color: 'var(--text-muted)' }}
                         >
                           ROLE: {activeProject.role}
@@ -224,7 +224,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                       >
                         <div>
                           <div
-                            className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.22em]"
+                            className="mb-2.5 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                             style={{ color: 'var(--text-subtle)' }}
                           >
                             KEY FEATURES
@@ -248,13 +248,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
 
                         <div>
                           <div
-                            className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.22em]"
+                            className="mb-2.5 font-mono text-[0.625rem] uppercase tracking-[0.22em]"
                             style={{ color: 'var(--text-subtle)' }}
                           >
                             TECH STACK
                           </div>
                           <div
-                            className="font-mono text-xs leading-loose"
+                            className="flex flex-wrap items-center font-mono text-xs leading-loose"
                             style={{ color: 'var(--text-muted)' }}
                           >
                             {activeProject.techStack.map((tech, tIdx) => (
@@ -394,7 +394,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
               <div className="mt-6 space-y-6">
                 <div>
                   <h4
-                    className="font-mono text-[11px] uppercase tracking-[0.22em] mb-2"
+                    className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] mb-2"
                     style={{ color: 'var(--accent)' }}
                   >
                     OVERVIEW
@@ -410,7 +410,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                 {drawerProject.contribution && (
                   <div>
                     <h4
-                      className="font-mono text-[11px] uppercase tracking-[0.22em] mb-2"
+                      className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] mb-2"
                       style={{ color: 'var(--accent)' }}
                     >
                       MY CONTRIBUTION
@@ -426,7 +426,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
 
                 <div>
                   <h4
-                    className="font-mono text-[11px] uppercase tracking-[0.22em] mb-2.5"
+                    className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] mb-2.5"
                     style={{ color: 'var(--accent)' }}
                   >
                     KEY CAPABILITIES
@@ -450,7 +450,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
 
                 <div>
                   <h4
-                    className="font-mono text-[11px] uppercase tracking-[0.22em] mb-2.5"
+                    className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] mb-2.5"
                     style={{ color: 'var(--accent)' }}
                   >
                     TECHNOLOGY ARCHITECTURE
