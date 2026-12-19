@@ -107,6 +107,31 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
     refreshAuthAndDraft();
   }, [refreshAuthAndDraft]);
 
+  // Publishing and discarding both rewrite the draft file, which changes its
+  // revision id. Reload it so the next save is not rejected as a conflict.
+  const syncDraftFromServer = async () => {
+    try {
+      const res = await loadAdminDraft();
+      setDraft(res.data);
+      setSha(res.sha);
+      setHasUnpublishedChanges(res.hasUnpublishedChanges);
+      setStorageMode(res.storageMode);
+      setBranch(res.branch);
+    } catch {
+      // Keep the current editor state; the next save reports any real conflict
+    }
+  };
+
+  // Warn before a tab close or reload throws away unsaved edits
+  useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [dirty]);
+
   const handleSaveDraft = async (): Promise<boolean> => {
     if (!draft) return false;
     setBusyAction('save');
@@ -161,6 +186,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
             }
           : prev
       );
+      await syncDraftFromServer();
       setNotice({
         type: 'success',
         text:
@@ -187,6 +213,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigatePublic }) => {
       setDraft(result.data);
       setHasUnpublishedChanges(false);
       setDirty(false);
+      await syncDraftFromServer();
       setNotice({
         type: 'success',
         text: 'Draft reverted to published main version.',

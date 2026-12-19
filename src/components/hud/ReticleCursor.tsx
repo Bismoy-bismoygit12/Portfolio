@@ -5,6 +5,8 @@ export const ReticleCursor: React.FC = () => {
   const innerRef = useRef<HTMLDivElement | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [active, setActive] = useState(false);
+  // Read inside the animation loop so hover changes never restart the effect
+  const activeRef = useRef(false);
 
   useEffect(() => {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -31,7 +33,10 @@ export const ReticleCursor: React.FC = () => {
       const interactive = Boolean(
         el?.closest('a, button, [role="button"], input, textarea, select, [data-cursor="interactive"]')
       );
-      setActive(interactive);
+      if (interactive !== activeRef.current) {
+        activeRef.current = interactive;
+        setActive(interactive);
+      }
     };
 
     const render = () => {
@@ -40,7 +45,7 @@ export const ReticleCursor: React.FC = () => {
 
       if (outerRef.current) {
         outerRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${
-          active ? 1.45 : 1
+          activeRef.current ? 1.45 : 1
         })`;
       }
       if (innerRef.current) {
@@ -57,7 +62,7 @@ export const ReticleCursor: React.FC = () => {
       window.removeEventListener('mousemove', onMove);
       window.cancelAnimationFrame(rafId);
     };
-  }, [active]);
+  }, []);
 
   if (!enabled) return null;
 

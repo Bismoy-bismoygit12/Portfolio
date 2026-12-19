@@ -25,6 +25,12 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
       return;
     }
 
+    // Content can arrive from the API after the first count-up has finished
+    if (hasAnimated.current) {
+      setDisplay(value);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

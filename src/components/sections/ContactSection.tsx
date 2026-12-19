@@ -37,6 +37,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     e.preventDefault();
     if (status === 'submitting') return;
 
+    // Validate locally first so an incomplete form never spends the server's rate limit
+    const trimmed = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+    };
+    const validationError =
+      trimmed.name.length < 2
+        ? 'Please enter your name (at least 2 characters).'
+        : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed.email)
+        ? 'Please enter a valid email address.'
+        : trimmed.subject.length < 2
+        ? 'Please enter a subject (at least 2 characters).'
+        : trimmed.message.length < 10
+        ? 'Message must be at least 10 characters.'
+        : '';
+    if (validationError) {
+      setStatus('error');
+      setFeedback(validationError);
+      return;
+    }
+
     setStatus('submitting');
     setFeedback('');
 
@@ -48,10 +71,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           'X-Requested-With': 'XMLHttpRequest',
         },
         body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          subject: subject.trim(),
-          message: message.trim(),
+          ...trimmed,
           website: honeypot,
         }),
       });
@@ -106,7 +126,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <HudPanel chamferSize="md">
               <div className="p-6 space-y-5">
                 <a
-                  href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}
+                  href={contact.phone ? `tel:${contact.phone.replace(/[^+\d]/g, '')}` : undefined}
                   className="flex items-start gap-3.5 group"
                 >
                   <Phone className="h-4 w-4 mt-1 shrink-0" style={{ color: 'var(--accent)' }} />
@@ -328,7 +348,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       border: `1px solid ${
                         status === 'success' ? 'var(--accent)' : '#ef4444'
                       }`,
-                      color: status === 'success' ? 'var(--text)' : '#fca5a5',
+                      color: 'var(--text)',
                     }}
                   >
                     {status === 'success' ? (

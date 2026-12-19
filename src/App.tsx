@@ -3,10 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ThemeProvider } from './hooks/useTheme';
 import { HomePage } from './pages/Home/HomePage';
-import { AdminPage } from './pages/Admin/AdminPage';
+
+// The CMS is only needed on /admin, so keep it out of the public bundle
+const AdminPage = lazy(() =>
+  import('./pages/Admin/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 
 interface RouteState {
   pathname: string;
@@ -44,11 +48,13 @@ export default function App() {
   return (
     <ThemeProvider>
       {isAdminRoute ? (
-        <AdminPage
-          onNavigatePublic={(previewDraft) =>
-            navigateTo(previewDraft ? '/?preview=draft' : '/')
-          }
-        />
+        <Suspense fallback={null}>
+          <AdminPage
+            onNavigatePublic={(previewDraft) =>
+              navigateTo(previewDraft ? '/?preview=draft' : '/')
+            }
+          />
+        </Suspense>
       ) : (
         <HomePage
           isPreviewDraft={route.previewDraft}

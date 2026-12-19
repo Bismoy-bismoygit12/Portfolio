@@ -131,7 +131,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about, statistics })
                       className="font-mono text-[10px] uppercase tracking-[0.2em]"
                       style={{ color: 'var(--text-subtle)' }}
                     >
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, '0')}
                     </div>
                     <div
                       className="mt-3 font-display text-3xl md:text-4xl tracking-tight"

@@ -1,8 +1,8 @@
-import type { ApiRequest, ApiResponse } from '../lib/http.ts';
-import { readJsonBody, sendJson, verifyCsrfProtection } from '../lib/http.ts';
-import { getAuthenticatedSession } from '../lib/auth.ts';
-import { readPortfolioContent, saveDraftPortfolioContent } from '../lib/storage.ts';
-import { validatePortfolioPayload } from '../lib/validation.ts';
+import type { ApiRequest, ApiResponse } from '../_lib/http.js';
+import { readJsonBody, sendJson, verifyCsrfProtection } from '../_lib/http.js';
+import { getAuthenticatedSession } from '../_lib/auth.js';
+import { readPortfolioContent, saveDraftPortfolioContent } from '../_lib/storage.js';
+import { validatePortfolioPayload } from '../_lib/validation.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const session = getAuthenticatedSession(req);

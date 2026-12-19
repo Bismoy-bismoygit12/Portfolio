@@ -67,7 +67,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                         color: selected ? 'var(--accent)' : 'var(--text-subtle)',
                       }}
                     >
-                      {cat.code || `0${idx + 1}`}
+                      {cat.code || String(idx + 1).padStart(2, '0')}
                     </span>
                     <span
                       className="font-display text-xs uppercase tracking-[0.12em] truncate"
@@ -155,7 +155,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ categories }) => {
                               className="font-mono text-[10px] tabular-nums"
                               style={{ color: 'var(--accent)' }}
                             >
-                              0{sIdx + 1}
+                              {String(sIdx + 1).padStart(2, '0')}
                             </span>
                           </motion.div>
                         ))}

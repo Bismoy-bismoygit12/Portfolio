@@ -42,6 +42,12 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
     return () => ctx.revert();
   }, [experience.length]);
 
+  useEffect(() => {
+    if (selectedIndex >= experience.length && experience.length > 0) {
+      setSelectedIndex(0);
+    }
+  }, [experience.length, selectedIndex]);
+
   if (experience.length === 0) return null;
 
   const activeRole = experience[selectedIndex] || experience[0];
@@ -201,7 +207,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
                               className="font-mono text-[11px] tabular-nums mt-1 shrink-0"
                               style={{ color: 'var(--accent)' }}
                             >
-                              0{bIdx + 1}
+                              {String(bIdx + 1).padStart(2, '0')}
                             </span>
                             <span>{bullet}</span>
                           </li>

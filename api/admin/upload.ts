@@ -1,8 +1,8 @@
-import type { ApiRequest, ApiResponse } from '../lib/http.ts';
-import { readJsonBody, sendJson, verifyCsrfProtection } from '../lib/http.ts';
-import { getAuthenticatedSession } from '../lib/auth.ts';
-import { saveUploadedImage } from '../lib/storage.ts';
-import { validateAndDecodeImageUpload } from '../lib/validation.ts';
+import type { ApiRequest, ApiResponse } from '../_lib/http.js';
+import { readJsonBody, sendJson, verifyCsrfProtection } from '../_lib/http.js';
+import { getAuthenticatedSession } from '../_lib/auth.js';
+import { saveUploadedImage } from '../_lib/storage.js';
+import { validateAndDecodeImageUpload } from '../_lib/validation.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'POST') {
@@ -19,7 +19,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const body = (await readJsonBody(req, 7 * 1024 * 1024)) as Record<string, unknown>;
+    const body = (await readJsonBody(req, 5 * 1024 * 1024)) as Record<string, unknown>;
     const decoded = validateAndDecodeImageUpload({
       filename: body.filename,
       mimeType: body.mimeType,

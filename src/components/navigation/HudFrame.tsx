@@ -315,7 +315,8 @@ export const HudFrame: React.FC<HudFrameProps> = ({
       {/* Mobile Compact Navigation Drawer */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 top-14 z-40 flex flex-col justify-between p-6 lg:hidden backdrop-blur-lg"
+          data-lenis-prevent
+          className="fixed inset-0 top-14 md:top-16 z-40 flex flex-col justify-between overflow-y-auto p-6 lg:hidden backdrop-blur-lg"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--bg) 96%, transparent)',
           }}

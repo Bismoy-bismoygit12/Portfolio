@@ -18,12 +18,15 @@ A futuristic desert sci-fi HUD developer portfolio and database-free GitHub-back
 | Variable | Required | Purpose |
 | :--- | :--- | :--- |
 | `ADMIN_PASSWORD_HASH` | Yes (Production) | `scrypt` password hash (`scrypt$<salt>$<hash>`) for `/admin` login |
+| `SESSION_SECRET` | Optional | 16+ random characters for signing admin session cookies (defaults to a key derived from `ADMIN_PASSWORD_HASH`) |
 | `GITHUB_TOKEN` | Yes (Vercel) | Fine-grained GitHub PAT with `Contents: Read & Write` on this repo |
 | `GITHUB_OWNER` | Yes (Vercel) | GitHub username or org owning the repository |
 | `GITHUB_REPO` | Yes (Vercel) | Repository name |
 | `GITHUB_MAIN_BRANCH` | Optional | Production branch name (default: `main`) |
 | `GITHUB_DRAFT_BRANCH` | Optional | Draft CMS branch name (default: `draft`) |
-| `RESEND_API_KEY` | Yes (Contact Form) | Resend API key for dispatching contact form emails |
+| `GMAIL_USER` | Yes (Contact Form) | Gmail address the contact form sends from |
+| `GMAIL_APP_PASSWORD` | Yes (Contact Form) | 16-character Google app password for that Gmail account (needs 2-Step Verification) |
+| `RESEND_API_KEY` | Optional | Resend API key, used only when the Gmail values are not set |
 | `RESEND_FROM_EMAIL` | Optional | Sender address verified in Resend |
 | `CONTACT_TO_EMAIL` | Optional | Recipient inbox (default: `bismoybalaxyz@gmail.com`) |
 
@@ -93,14 +96,16 @@ git checkout main
 
 ---
 
-## Resend Email Configuration
+## Contact Form Email (Gmail)
 
 ### 7. Configure Contact Form Delivery
 
-1. Create an account at [resend.com](https://resend.com) and generate an API key.
-2. Add `RESEND_API_KEY` to `.env` (local) and Vercel Environment Variables (production).
-3. Verify your sending domain in Resend and set `RESEND_FROM_EMAIL` (for example `Portfolio <contact@yourdomain.com>`).
-4. Set `CONTACT_TO_EMAIL=bismoybalaxyz@gmail.com`.
+1. Turn on **2-Step Verification** for the Gmail account at [myaccount.google.com/security](https://myaccount.google.com/security).
+2. Create an app password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) and copy its 16 characters.
+3. Set `GMAIL_USER` to the Gmail address and `GMAIL_APP_PASSWORD` to the app password, in `.env` locally and in Vercel Environment Variables for production.
+4. Optionally set `CONTACT_TO_EMAIL` to the inbox that should receive messages (defaults to `GMAIL_USER`).
+
+Messages arrive from your own Gmail address with the visitor's address in **Reply-To**, so pressing Reply answers the visitor. If the Gmail values are empty, the form falls back to Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`).
 
 ---
 
@@ -110,7 +115,7 @@ git checkout main
 
 1. Push your repository to GitHub (`main` branch).
 2. Import the repository in [vercel.com](https://vercel.com).
-3. Add all environment variables (`ADMIN_PASSWORD_HASH`, `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_MAIN_BRANCH`, `GITHUB_DRAFT_BRANCH`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`) in **Project Settings -> Environment Variables**.
+3. Add all environment variables (`ADMIN_PASSWORD_HASH`, `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_MAIN_BRANCH`, `GITHUB_DRAFT_BRANCH`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `CONTACT_TO_EMAIL`) in **Project Settings -> Environment Variables**.
 4. Deploy. `vercel.json` routes `/api/*` to Vercel Serverless Functions and `/admin` + `/` to the React SPA.
 
 ---
