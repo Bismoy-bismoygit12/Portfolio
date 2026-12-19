@@ -6,8 +6,10 @@ import {
   createSessionSetCookieHeader,
   createSessionToken,
   getActiveAdminHash,
+  getTotpStatus,
   recordLoginFailure,
   verifyAdminEmail,
+  verifyAdminTotp,
   verifyPasswordScrypt,
 } from '../_lib/auth.js';
 
@@ -39,14 +41,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     });
   }
 
+  const totpStatus = getTotpStatus();
+  if (totpStatus === 'misconfigured') {
+    return sendJson(res, 412, {
+      ok: false,
+      error: 'ADMIN_TOTP_SECRET is not a valid authenticator key. Generate a new one with node scripts/setup-authenticator.mjs.',
+    });
+  }
+
   try {
     const body = (await readJsonBody(req, 16 * 1024)) as Record<string, unknown>;
     const email = typeof body.email === 'string' ? body.email : '';
     const password = typeof body.password === 'string' ? body.password : '';
 
+    const code = typeof body.code === 'string' ? body.code : '';
+
     if (!verifyAdminEmail(email) || !password || !verifyPasswordScrypt(password, adminStatus.hash)) {
       recordLoginFailure(req);
       return sendJson(res, 401, { ok: false, error: 'Invalid administrator credentials.' });
+    }
+
+    // Checked only after the password, so a wrong code never reveals more than a wrong password.
+    if (totpStatus === 'enabled' && !verifyAdminTotp(code)) {
+      recordLoginFailure(req);
+      return sendJson(res, 401, {
+        ok: false,
+        error: 'Invalid authenticator code. Enter the current 6-digit code from Google Authenticator.',
+      });
     }
 
     clearLoginFailures(req);

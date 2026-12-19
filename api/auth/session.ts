@@ -1,6 +1,6 @@
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 import { sendJson } from '../_lib/http.js';
-import { getActiveAdminHash, getAuthenticatedSession } from '../_lib/auth.js';
+import { getActiveAdminHash, getAuthenticatedSession, getTotpStatus } from '../_lib/auth.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if ((req.method || 'GET').toUpperCase() !== 'GET') {
@@ -18,5 +18,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     authConfigured: adminStatus.source !== 'unconfigured',
     authSource: adminStatus.source,
     canClaim: adminStatus.source === 'unconfigured' && process.env.VERCEL !== '1',
+    totpRequired: getTotpStatus() !== 'disabled',
   });
 }

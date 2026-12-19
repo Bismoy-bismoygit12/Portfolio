@@ -20,10 +20,12 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   const isClaimFlow = !status.authConfigured && status.canClaim;
+  const needsCode = !isClaimFlow && Boolean(status.totpRequired);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,16 +47,23 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
       }
     }
 
+    if (needsCode && !/^\d{6}$/.test(code)) {
+      setError('Enter the 6-digit code from Google Authenticator.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       if (isClaimFlow) {
         await claimAdminPassword(email.trim(), password);
       } else {
-        await loginAdmin(email.trim(), password);
+        await loginAdmin(email.trim(), password, needsCode ? code : undefined);
       }
       onAuthenticated();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');
+      // A code can be used once, so the next attempt needs a fresh one
+      setCode('');
     } finally {
       setSubmitting(false);
     }
@@ -166,6 +175,29 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm password"
                   className="w-full px-3.5 py-2.5 text-sm bg-[#101214] border border-white/15 text-white outline-none focus:border-[#E0983F]"
+                />
+              </div>
+            )}
+
+            {needsCode && (
+              <div>
+                <label
+                  htmlFor="admin-code"
+                  className="block mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400"
+                >
+                  GOOGLE AUTHENTICATOR CODE
+                </label>
+                <input
+                  id="admin-code"
+                  type="text"
+                  required
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="6-digit code"
+                  className="w-full px-3.5 py-2.5 text-sm font-mono tracking-[0.3em] bg-[#101214] border border-white/15 text-white outline-none focus:border-[#E0983F]"
                 />
               </div>
             )}

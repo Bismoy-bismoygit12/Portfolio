@@ -6,6 +6,7 @@ export interface SessionStatus {
   authConfigured: boolean;
   authSource: 'env' | 'claimed' | 'unconfigured';
   canClaim: boolean;
+  totpRequired?: boolean;
 }
 
 export interface DraftLoadResponse {
@@ -30,11 +31,11 @@ export async function fetchSessionStatus(): Promise<SessionStatus> {
   return json as SessionStatus;
 }
 
-export async function loginAdmin(email: string, password: string): Promise<void> {
+export async function loginAdmin(email: string, password: string, code?: string): Promise<void> {
   const res = await fetch('/api/auth/login', {
     method: 'POST',
     headers: HEADERS,
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, code }),
   });
   const json = await res.json();
   if (!res.ok || !json.ok) {
